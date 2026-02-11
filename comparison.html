@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare fitness equipment side-by-side. Specs, price, and features.">
+    <title>Compare Products - Stackly</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-slate-900 transition-colors text-gray-900 dark:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle>
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="bg-gray-100 dark:bg-slate-800 pt-32 pb-12 text-center">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold mb-4">Compare Products</h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400">See side-by-side specifications to make the right
+                choice.</p>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <section class="py-16 overflow-x-auto">
+        <div class="container mx-auto px-4">
+            <div class="min-w-[800px]">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="p-4 w-1/4 border-b dark:border-gray-700"></th>
+                            <th
+                                class="p-4 w-1/4 border-b dark:border-gray-700 bg-white dark:bg-slate-800 rounded-t-xl align-bottom pb-8">
+                                <div class="flex flex-col items-center">
+                                    <img src="assets/images/products/treadmill.png" alt="Treadmill"
+                                        class="h-32 object-contain mb-4">
+                                    <h3 class="font-bold text-lg text-center">Pro Series Treadmill X1</h3>
+                                    <p class="text-primary-600 font-bold">$899.00</p>
+                                    <button class="mt-4 btn btn-primary btn-sm w-full" data-add-to-cart
+                                        data-product-id="treadmill" data-product-price="899.00"
+                                        data-product-name="Pro Series Treadmill X1">Add to Cart</button>
+                                </div>
+                            </th>
+                            <th class="p-4 w-1/4 border-b dark:border-gray-700 align-bottom pb-8">
+                                <div class="flex flex-col items-center">
+                                    <img src="assets/images/products/bike.png" alt="Bike"
+                                        class="h-32 object-contain mb-4">
+                                    <h3 class="font-bold text-lg text-center">Pro Spin Bike</h3>
+                                    <p class="text-primary-600 font-bold">$399.00</p>
+                                    <button class="mt-4 btn btn-primary btn-sm w-full" data-add-to-cart
+                                        data-product-id="bike" data-product-price="399.00"
+                                        data-product-name="Pro Spin Bike">Add to Cart</button>
+                                </div>
+                            </th>
+                            <th class="p-4 w-1/4 border-b dark:border-gray-700 align-bottom pb-8">
+                                <div class="flex flex-col items-center">
+                                    <div
+                                        class="w-full h-32 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl flex items-center justify-center mb-4 text-gray-400">
+                                        <i class="fas fa-plus text-2xl"></i>
+                                    </div>
+                                    <h3 class="font-bold text-lg text-center text-gray-500">Add Product</h3>
+                                    <button
+                                        class="mt-4 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 w-full">Select</button>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                        <!-- Rating -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Rating</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center">
+                                <span class="text-yellow-500"><i class="fas fa-star"></i> 4.8</span> (120 reviews)
+                            </td>
+                            <td class="p-4 text-center">
+                                <span class="text-yellow-500"><i class="fas fa-star"></i> 4.7</span> (85 reviews)
+                            </td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                        <!-- Usage -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Best For</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center">Cardio, Endurance, Running</td>
+                            <td class="p-4 text-center">Cardio, Legs, High Intensity</td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                        <!-- Weight Capacity -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Max User Weight</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center">300 lbs</td>
+                            <td class="p-4 text-center">280 lbs</td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                        <!-- Connectivity -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Connectivity</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center">Bluetooth, WiFi, App Sync</td>
+                            <td class="p-4 text-center">Bluetooth, LCD Monitor</td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                        <!-- Warranty -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Warranty</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center">5 Years Frame, 2 Years Motor</td>
+                            <td class="p-4 text-center">2 Years Frame, 1 Year Parts</td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                        <!-- Shipping -->
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                            <td class="p-4 font-bold text-gray-500 uppercase text-sm">Shipping</td>
+                            <td class="p-4 bg-white dark:bg-slate-800 text-center text-green-500 font-bold">Free
+                                Shipping</td>
+                            <td class="p-4 text-center text-green-500 font-bold">Free Shipping</td>
+                            <td class="p-4 text-center text-gray-400">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-gray-500 mb-4">Want to compare more items?</p>
+                <a href="products.html" class="btn btn-outline">Browse All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY
+                                10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

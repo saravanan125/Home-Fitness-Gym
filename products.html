@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shop premium home fitness equipment. Browse dumbbells, treadmills, yoga mats, resistance bands and more. Free shipping on orders over $99.">
+    <meta name="keywords"
+        content="buy fitness equipment, home gym equipment, dumbbells online, treadmill shop, yoga equipment">
+    <meta property="og:title" content="Shop Fitness Equipment | Stackly">
+    <meta property="og:description" content="Premium home fitness equipment with fast shipping">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="assets/images/logo/favicon.png">
+    <title>Products - Stackly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: 'var(--primary-50)',
+                            100: 'var(--primary-100)',
+                            200: 'var(--primary-200)',
+                            300: 'var(--primary-300)',
+                            400: 'var(--primary-400)',
+                            500: 'var(--primary-500)',
+                            600: 'var(--primary-600)',
+                            700: 'var(--primary-700)',
+                            800: 'var(--primary-800)',
+                            900: 'var(--primary-900)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation (reused from index.html) -->
+    <!-- Navigation (Standardized) -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="index-2.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home 2</a>
+                    <a href="products.html" class="text-primary-600 font-semibold">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                    <a href="blog.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Login</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Theme Toggle -->
+                    <button type="button"
+                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <a href="account.html"
+                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-wishlist-count>0</span>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+
+                    <!-- Login -->
+                    <a href="login.html" class="hidden lg:block btn btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button"
+                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
+        <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
+        <div
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home</a>
+                    <a href="index-2.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home
+                        2</a>
+                    <a href="products.html" class="text-primary-600 font-semibold text-lg">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Deals</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Login</a>
+
+                    <!-- Mobile Actions Divider -->
+                    <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+
+                    <!-- Mobile Additional Actions -->
+                    <div class="flex items-center gap-4">
+                        <!-- Mobile Wishlist -->
+                        <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                            <div
+                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="far fa-heart"></i>
+                                <span
+                                    class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                                    data-wishlist-count>0</span>
+                            </div>
+                            <span>Wishlist</span>
+                        </a>
+
+                        <!-- Mobile Theme Toggle -->
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                            data-theme-toggle>
+                            <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                            <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-12 bg-gradient-to-br from-primary-50 to-purple-50 dark:from-slate-900 dark:to-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl">
+                <nav class="flex items-center gap-2 text-sm mb-6" aria-label="Breadcrumb">
+                    <a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600">Home</a>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                    <span class="text-gray-900 dark:text-white font-semibold">Products</span>
+                </nav>
+
+                <h1 class="text-5xl font-black mb-4">Shop Fitness Equipment</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300">Browse our complete collection of premium home gym
+                    equipment</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-4 gap-8">
+
+                <!-- Filters Sidebar -->
+                <aside class="lg:col-span-1">
+                    <div class="card sticky top-24">
+                        <h3 class="text-xl font-bold mb-6">Filters</h3>
+
+                        <!-- Search -->
+                        <div class="mb-6">
+                            <label class="form-label" for="search">Search Products</label>
+                            <div class="relative">
+                                <input type="text" id="search" class="form-input pr-10" placeholder="Search...">
+                                <i class="fas fa-search absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-3">Categories</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm">All Products</span>
+                                    <span class="ml-auto text-xs text-gray-500">(48)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm">Dumbbells & Weights</span>
+                                    <span class="ml-auto text-xs text-gray-500">(15)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm">Cardio Equipment</span>
+                                    <span class="ml-auto text-xs text-gray-500">(12)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm">Yoga & Pilates</span>
+                                    <span class="ml-auto text-xs text-gray-500">(10)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm">Accessories</span>
+                                    <span class="ml-auto text-xs text-gray-500">(11)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-3">Price Range</h4>
+                            <div class="space-y-3">
+                                <input type="range" min="0" max="1000" value="500" class="w-full">
+                                <div class="flex items-center justify-between text-sm">
+                                    <input type="number" value="0" class="w-20 px-2 py-1 border rounded"
+                                        placeholder="Min">
+                                    <span class="text-gray-500">to</span>
+                                    <input type="number" value="1000" class="w-20 px-2 py-1 border rounded"
+                                        placeholder="Max">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Brands -->
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-3">Brands</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600">
+                                    <span class="text-sm">Nike</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600">
+                                    <span class="text-sm">Adidas</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600">
+                                    <span class="text-sm">Reebok</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 rounded border-gray-300 text-primary-600">
+                                    <span class="text-sm">Bowflex</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Rating -->
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-3">Rating</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="far fa-star text-gray-300 text-sm"></i>
+                                        <span class="text-sm text-gray-600">& Up</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="radio" name="rating" class="w-4 h-4 text-primary-600">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                        <i class="far fa-star text-gray-300 text-sm"></i>
+                                        <i class="far fa-star text-gray-300 text-sm"></i>
+                                        <span class="text-sm text-gray-600">& Up</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-outline w-full">
+                            <i class="fas fa-redo"></i>
+                            Reset Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <main class="lg:col-span-3">
+
+                    <!-- Toolbar -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                        <div class="text-gray-600 dark:text-gray-400">
+                            Showing <span class="font-bold">1-12</span> of <span class="font-bold">48</span> products
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <label for="sort" class="text-sm text-gray-600 dark:text-gray-400">Sort by:</label>
+                                <select id="sort" class="form-select px-4 py-2 rounded-lg border">
+                                    <option>Most Popular</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                    <option>Newest</option>
+                                    <option>Rating</option>
+                                </select>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900 text-primary-600 flex items-center justify-center"
+                                    aria-label="Grid view">
+                                    <i class="fas fa-th"></i>
+                                </button>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 flex items-center justify-center hover:bg-gray-200"
+                                    aria-label="List view">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
+
+                        <!-- Product Card (Template - repeat 12 times) -->
+                        <!-- Product 1 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/dumbbells.png" alt="Adjustable Dumbbells Set"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="1"
+                                    data-product-name="Adjustable Dumbbells Set" data-product-price="199.99"
+                                    data-product-image="assets/images/products/dumbbells.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 badge badge-error font-bold">-20%</div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(128)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Adjustable
+                                        Dumbbells Set</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$199.99</span>
+                                    <span class="text-gray-400 line-through">$249.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="1"
+                                data-product-name="Adjustable Dumbbells Set" data-product-price="199.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Product 2 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/treadmill.png" alt="Smart Treadmill Pro"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="2" data-product-name="Smart Treadmill Pro"
+                                    data-product-price="899.99"
+                                    data-product-image="assets/images/products/treadmill.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <a href="comparison.html"
+                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                    title="Compare">
+                                    <i
+                                        class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </a>
+                                <div class="absolute top-3 left-3 badge badge-success font-bold">New</div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(89)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Smart
+                                        Treadmill Pro</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$899.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="2"
+                                data-product-name="Smart Treadmill Pro" data-product-price="899.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Product 3 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/yogamat.png" alt="Premium Yoga Mat"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="3" data-product-name="Premium Yoga Mat"
+                                    data-product-price="49.99" data-product-image="assets/images/products/yogamat.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <a href="comparison.html"
+                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                    title="Compare">
+                                    <i
+                                        class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </a>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(256)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Premium
+                                        Yoga Mat</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$49.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="3"
+                                data-product-name="Premium Yoga Mat" data-product-price="49.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Product 4 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/resistance-bands.png"
+                                            alt="Resistance Bands Set"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="4" data-product-name="Resistance Bands Set"
+                                    data-product-price="29.99"
+                                    data-product-image="assets/images/products/resistance-bands.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <a href="comparison.html"
+                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                    title="Compare">
+                                    <i
+                                        class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </a>
+                                <div class="absolute top-3 left-3 badge badge-warning font-bold">Best Seller</div>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(412)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Resistance
+                                        Bands Set</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$29.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="4"
+                                data-product-name="Resistance Bands Set" data-product-price="29.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Product 5 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/kettlebell.png" alt="Kettlebell Set"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="5" data-product-name="Kettlebell Set"
+                                    data-product-price="149.99"
+                                    data-product-image="assets/images/products/kettlebell.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <a href="comparison.html"
+                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                    title="Compare">
+                                    <i
+                                        class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </a>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star-half-alt text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(178)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Kettlebell
+                                        Set (3 Pieces)</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$149.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="5"
+                                data-product-name="Kettlebell Set" data-product-price="149.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Product 6 -->
+                        <article class="card group">
+                            <div class="relative mb-4">
+                                <a href="product-details.html">
+                                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                                        <img src="assets/images/products/foam-roller.png" alt="Foam Roller"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                                            loading="lazy">
+                                    </div>
+                                </a>
+                                <button type="button"
+                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                    data-toggle-wishlist data-product-id="6" data-product-name="Foam Roller Premium"
+                                    data-product-price="34.99"
+                                    data-product-image="assets/images/products/foam-roller.png"
+                                    aria-label="Add to wishlist">
+                                    <i
+                                        class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </button>
+                                <a href="comparison.html"
+                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                    title="Compare">
+                                    <i
+                                        class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
+                                </a>
+                            </div>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 mb-2">
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                    <span class="text-sm text-gray-600 ml-1">(302)</span>
+                                </div>
+                                <h3 class="font-bold text-lg mb-2">
+                                    <a href="product-details.html" class="hover:text-primary-600 transition">Foam Roller
+                                        Premium</a>
+                                </h3>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="text-2xl font-bold text-primary-600">$34.99</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary w-full" data-add-to-cart data-product-id="6"
+                                data-product-name="Foam Roller Premium" data-product-price="34.99">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </article>
+
+                        <!-- Additional products would continue here -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Product pagination">
+                        <ul class="flex items-center justify-center gap-2">
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                                    disabled aria-label="Previous page">
+                                    <i class="fas fa-chevron-left text-sm"></i>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg bg-sky-600 text-white flex items-center justify-center font-bold shadow-md"
+                                    aria-current="page">1</button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition">2</button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition">3</button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition">4</button>
+                            </li>
+                            <li>
+                                <button type="button"
+                                    class="w-10 h-10 rounded-lg border border-gray-300 dark:border-gray-700 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+                                    aria-label="Next page">
+                                    <i class="fas fa-chevron-right text-sm"></i>
+                                </button>
+                            </li>
+                        </ul>
+                    </nav>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

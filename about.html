@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn about Stackly - your trusted partner in home fitness equipment. Discover our mission, team, and commitment to quality.">
+    <meta name="keywords" content="about stackly, fitness company, home gym experts, fitness equipment team">
+    <title>About Us - Stackly Fitness Equipment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <!-- Navigation (Standardized) -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="index-2.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home 2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                    <a href="blog.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Login</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button type="button"
+                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <a href="account.html"
+                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-wishlist-count>0</span>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+
+                    <!-- Login -->
+                    <a href="login.html" class="hidden lg:block btn btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button"
+                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
+        <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
+        <div
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home</a>
+                    <a href="index-2.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home
+                        2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Deals</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Login</a>
+
+                    <!-- Mobile Actions Divider -->
+                    <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+
+                    <!-- Mobile Additional Actions -->
+                    <div class="flex items-center gap-4">
+                        <!-- Mobile Wishlist -->
+                        <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                            <div
+                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="far fa-heart"></i>
+                                <span
+                                    class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                                    data-wishlist-count>0</span>
+                            </div>
+                            <span>Wishlist</span>
+                        </a>
+
+                        <!-- Mobile Theme Toggle -->
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                            data-theme-toggle>
+                            <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                            <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header
+        class="pt-32 pb-20 bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-5xl lg:text-6xl font-black mb-6">About Stackly</h1>
+                <p class="text-2xl text-gray-600 dark:text-gray-300">Empowering fitness journeys with premium equipment
+                    since 2015</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mission & Vision -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">Our Mission</h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-4">
+                        At Stackly, we believe everyone deserves access to professional-grade fitness equipment without
+                        the professional price tag. Our mission is to make home fitness accessible, affordable, and
+                        enjoyable for everyone.
+                    </p>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
+                        We carefully curate every product in our catalog, ensuring it meets our strict standards for
+                        quality, durability, and value. Your fitness journey is our passion.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-4xl font-black gradient-text mb-2">10K+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Happy Customers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-black gradient-text mb-2">500+</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Products</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-black gradient-text mb-2">8</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Years</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=800&fit=crop"
+                            alt="Fitness equipment warehouse" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="section-padding bg-gray-50 dark:bg-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Our Core Values</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">Principles that guide everything we do</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card text-center">
+                    <div
+                        class="w-20 h-20 bg-primary-100 dark:bg-primary-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-primary-600 dark:text-primary-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Quality First</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We never compromise on quality. Every product is tested
+                        and verified.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        class="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hands-helping text-green-600 dark:text-green-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Customer Focus</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Your success is our success. We're here to support you
+                        every step.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        class="w-20 h-20 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-lightbulb text-purple-600 dark:text-purple-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Innovation</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Constantly evolving to bring you the latest fitness
+                        technology.</p>
+                </div>
+
+                <div class="card text-center">
+                    <div
+                        class="w-20 h-20 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-orange-600 dark:text-orange-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Trust</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Transparent pricing, honest reviews, and reliable
+                        service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Our Journey</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">From a small startup to a fitness equipment leader
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-primary"></div>
+
+                    <!-- Timeline Items -->
+                    <div class="space-y-12">
+
+                        <!-- 2015 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="card">
+                                    <div class="text-sm text-primary-600 font-bold mb-2">2015</div>
+                                    <h3 class="text-xl font-bold mb-2">The Beginning</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Started with a vision to make fitness
+                                        accessible to everyone from their homes.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-primary-600 rounded-full border-4 border-white dark:border-slate-900 z-10">
+                            </div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 2018 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div
+                                class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-primary-600 rounded-full border-4 border-white dark:border-slate-900 z-10">
+                            </div>
+                            <div class="w-1/2 pl-8">
+                                <div class="card">
+                                    <div class="text-sm text-primary-600 font-bold mb-2">2018</div>
+                                    <h3 class="text-xl font-bold mb-2">Major Expansion</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Expanded product line to include
+                                        professional-grade cardio equipment.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2020 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="card">
+                                    <div class="text-sm text-primary-600 font-bold mb-2">2020</div>
+                                    <h3 class="text-xl font-bold mb-2">10K Milestone</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Served our 10,000th customer and
+                                        launched smart fitness products.</p>
+                                </div>
+                            </div>
+                            <div
+                                class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-primary-600 rounded-full border-4 border-white dark:border-slate-900 z-10">
+                            </div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 2026 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div
+                                class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-primary-600 rounded-full border-4 border-white dark:border-slate-900 z-10">
+                            </div>
+                            <div class="w-1/2 pl-8">
+                                <div class="card">
+                                    <div class="text-sm text-primary-600 font-bold mb-2">2026</div>
+                                    <h3 class="text-xl font-bold mb-2">Industry Leader</h3>
+                                    <p class="text-gray-600 dark:text-gray-400">Recognized as the top home fitness
+                                        equipment provider with 500+ products.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding bg-gray-50 dark:bg-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Meet Our Team</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">Passionate professionals dedicated to your fitness
+                    success</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Team Member 1 -->
+                <div class="card text-center group">
+                    <div
+                        class="aspect-square rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900 dark:to-primary-800">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop"
+                            alt="John Doe - CEO"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">John Doe</h3>
+                    <p class="text-primary-600 font-semibold mb-3">CEO & Founder</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="Twitter">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="card text-center group">
+                    <div
+                        class="aspect-square rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-purple-800">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop"
+                            alt="Sarah Miller - COO"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Sarah Miller</h3>
+                    <p class="text-primary-600 font-semibold mb-3">Chief Operating Officer</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="Twitter">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="card text-center group">
+                    <div
+                        class="aspect-square rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-pink-100 to-pink-200 dark:from-pink-900 dark:to-pink-800">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"
+                            alt="Mike Johnson - Product Manager"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Mike Johnson</h3>
+                    <p class="text-primary-600 font-semibold mb-3">Product Manager</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="Twitter">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="card text-center group">
+                    <div
+                        class="aspect-square rounded-xl overflow-hidden mb-4 bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900 dark:to-orange-800">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop"
+                            alt="Emily Chen - Customer Success"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">Emily Chen</h3>
+                    <p class="text-primary-600 font-semibold mb-3">Customer Success Lead</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="#"
+                            class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                            aria-label="Twitter">
+                            <i class="fab fa-twitter text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">Real stories from real customers</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"Stackly transformed my home into a
+                        professional gym. The quality is outstanding and customer service is top-notch!"</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center text-white font-bold">
+                            RJ
+                        </div>
+                        <div>
+                            <div class="font-bold">Robert James</div>
+                            <div class="text-sm text-gray-500">Verified Customer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"Best investment I've made for my health.
+                        The equipment is durable, affordable, and arrived quickly."</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-accent flex items-center justify-center text-white font-bold">
+                            LW
+                        </div>
+                        <div>
+                            <div class="font-bold">Lisa White</div>
+                            <div class="text-sm text-gray-500">Verified Customer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 mb-6 italic">"Their comparison tool helped me choose the
+                        perfect equipment for my needs. Highly recommend!"</p>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-success flex items-center justify-center text-white font-bold">
+                            DT
+                        </div>
+                        <div>
+                            <div class="font-bold">David Taylor</div>
+                            <div class="text-sm text-gray-500">Verified Customer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4">Ready to Start Your Fitness Journey?</h2>
+                <p class="text-xl mb-8 text-white/90">Join thousands of satisfied customers who transformed their homes
+                    into professional gyms</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="products.html"
+                        class="btn bg-white text-primary-600 hover:bg-gray-100 font-bold px-8 py-4 text-lg">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Shop Now</span>
+                    </a>
+                    <a href="contact.html"
+                        class="btn btn-outline border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 text-lg">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

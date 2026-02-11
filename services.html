@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Expert installation, maintenance, and gym design services. We help you build your dream fitness space.">
+    <link rel="icon" href="assets/images/logo/favicon.png">
+    <title>Our Services - Stackly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <!-- Navigation (Standardized) -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="index-2.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home 2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                    <a href="blog.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Login</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+                    <!-- Theme Toggle -->
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <a href="account.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-wishlist-count>0</span>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+
+                    <!-- Login Button -->
+                    <a href="login.html" class="hidden lg:block btn btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button"
+                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
+        <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
+        <div
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4">
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Home</a>
+                    <a href="index-2.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Home 2</a>
+                    <a href="products.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 font-medium text-lg">Categories</a>
+                    <a href="deals.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Deals</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Blog</a>
+                    <a href="account.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Account</a>
+                    <a href="login.html" class="text-gray-700 dark:text-gray-300 font-medium text-lg">Login</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header
+        class="pt-32 pb-20 bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <nav class="flex items-center justify-center gap-2 text-sm mb-6" aria-label="Breadcrumb">
+                    <a href="index.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600">Home</a>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                    <span class="text-gray-900 dark:text-white font-semibold">Services</span>
+                </nav>
+                <h1 class="text-5xl lg:text-6xl font-black mb-6">Our Services</h1>
+                <p class="text-2xl text-gray-600 dark:text-gray-300">Beyond just equipment. We provide complete fitness
+                    solutions.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+
+            <!-- Filters (Optional - for future use) -->
+            <!-- <div class="flex justify-center gap-4 mb-12">
+                <button class="btn btn-primary">All Services</button>
+                <button class="btn btn-outline">Installation</button>
+                <button class="btn btn-outline">Consultation</button>
+                <button class="btn btn-outline">Maintenance</button>
+            </div> -->
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service 1 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?w=600&h=400&fit=crop"
+                            alt="Home Gym Design"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-drafting-compass text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Home Gym Design</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        Expert 3D modeling and layout planning to maximize your space. We create functional, beautiful
+                        home gyms tailored to your needs.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Space analysis &
+                            planning</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> 3D visualization
+                        </li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Equipment
+                            selection advice</li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop"
+                            alt="Equipment Installation"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-tools text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Professional Installation</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        White-glove delivery and assembly. Our certified technicians ensure your equipment is set up
+                        safely and correctly.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Same-day
+                            assembly available</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Packaging
+                            removal</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Safety
+                            inspection</li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a33630d5b?w=600&h=400&fit=crop"
+                            alt="Maintenance & Repair"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-wrench text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Maintenance & Repair</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        Keep your equipment running smoothly with regular servicing. We repair all major brands and
+                        offer preventative maintenance.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> diagnostic &
+                            troubleshooting</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Parts
+                            replacement</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Annual service
+                            plans</li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop"
+                            alt="Personal Training"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-running text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Virtual Training</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        Get the most out of your equipment with personalized workout plans and virtual coaching sessions
+                        from expert trainers.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Customized
+                            programs</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Video form
+                            checks</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Progress
+                            tracking</li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop"
+                            alt="Commercial Solutions"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-building text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Commercial Fitouts</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        Scalable solutions for hotels, corporate offices, and boutique studios. From layout to
+                        installation and maintenance.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Corporate
+                            wellness packages</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Heavy-duty
+                            equipment</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Licensing &
+                            liability support</li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="card group hover:scale-[1.02] transition-transform duration-300">
+                    <div class="aspect-video rounded-xl overflow-hidden mb-6 bg-gray-100 dark:bg-gray-800 relative">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop"
+                            alt="Equipment Financing"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <i class="fas fa-file-invoice-dollar text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Financing Solutions</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">
+                        Flexible payment plans and financing options to help you build your dream gym without breaking
+                        the bank.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600 dark:text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> 0% APR for 12
+                            months</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Instant approval
+                        </li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> No hidden fees
+                        </li>
+                    </ul>
+                    <a href="service-details.html"
+                        class="text-primary-600 font-bold hover:text-primary-700 inline-flex items-center gap-2">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section-padding bg-gray-50 dark:bg-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400">Our simple process to get you started</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-white dark:bg-slate-700 rounded-full shadow-lg flex items-center justify-center mx-auto mb-6 z-10 relative text-2xl font-black text-primary-600 border-4 border-primary-100 dark:border-primary-900">
+                        1</div>
+                    <!-- Connector Line (hidden on mobile) -->
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-1 bg-gray-200 dark:bg-gray-700"></div>
+
+                    <h3 class="text-xl font-bold mb-2">Consultation</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Book a free call to discuss your goals and space.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-white dark:bg-slate-700 rounded-full shadow-lg flex items-center justify-center mx-auto mb-6 z-10 relative text-2xl font-black text-primary-600 border-4 border-primary-100 dark:border-primary-900">
+                        2</div>
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-1 bg-gray-200 dark:bg-gray-700"></div>
+
+                    <h3 class="text-xl font-bold mb-2">Design</h3>
+                    <p class="text-gray-600 dark:text-gray-400">We create a custom plan and select the best equipment.
+                    </p>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-white dark:bg-slate-700 rounded-full shadow-lg flex items-center justify-center mx-auto mb-6 z-10 relative text-2xl font-black text-primary-600 border-4 border-primary-100 dark:border-primary-900">
+                        3</div>
+                    <div class="hidden md:block absolute top-8 left-1/2 w-full h-1 bg-gray-200 dark:bg-gray-700"></div>
+
+                    <h3 class="text-xl font-bold mb-2">Installation</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Our team delivers and installs everything
+                        professionally.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div
+                        class="w-16 h-16 bg-white dark:bg-slate-700 rounded-full shadow-lg flex items-center justify-center mx-auto mb-6 z-10 relative text-2xl font-black text-primary-600 border-4 border-primary-100 dark:border-primary-900">
+                        4</div>
+
+                    <h3 class="text-xl font-bold mb-2">Support</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Ongoing maintenance and training to keep you moving.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-active text-white relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div
+            class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-96 h-96 bg-black/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2">
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6">Ready to Transform Your Space?</h2>
+                <p class="text-xl text-white/90 mb-8">
+                    Get a personalized quote for your home gym project today. No strings attached.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="contact.html"
+                        class="btn bg-white text-primary-600 hover:bg-gray-100 font-bold px-8 py-4 text-lg shadow-lg">
+                        <i class="fas fa-file-signature"></i>
+                        <span>Request Quote</span>
+                    </a>
+                    <a href="about.html"
+                        class="btn btn-outline border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 text-lg">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Learn More</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

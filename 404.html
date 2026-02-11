@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Page not found. Return to Stackly home.">
+    <link rel="icon" href="assets/images/logo/favicon.png">
+    <title>404 - Page Not Found | Stackly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body
+    class="bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 min-h-screen flex flex-col">
+
+    <!-- Simple Navigation -->
+    <nav class="py-6">
+        <div class="container mx-auto px-4">
+            <a href="index.html" class="flex items-center gap-2 w-fit">
+                <div class="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
+                    <i class="fas fa-dumbbell text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text">Stackly</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- 404 Content -->
+    <main class="flex-1 flex items-center justify-center px-4">
+        <div class="max-w-2xl mx-auto text-center">
+
+            <!-- Animated 404 -->
+            <div class="mb-12 relative">
+                <div class="text-9xl lg:text-[200px] font-black gradient-text opacity-20 select-none"
+                    aria-hidden="true">404</div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div
+                        class="w-48 h-48 bg-white dark:bg-slate-800 rounded-full shadow-2xl flex items-center justify-center animate-pulse">
+                        <i class="fas fa-dumbbell text-primary-600 text-6xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <h1 class="text-4xl lg:text-5xl font-black mb-4">Page Not Found</h1>
+            <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">
+                Oops! Looks like this page skipped leg day... and arm day... and every other day. It doesn't exist!
+            </p>
+
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto mb-8">
+                <label for="search404" class="sr-only">Search</label>
+                <div class="relative">
+                    <input type="text" id="search404"
+                        class="w-full px-6 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none pr-12"
+                        placeholder="Search for products...">
+                    <button type="button"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary-600 text-white rounded-lg flex items-center justify-center hover:bg-primary-700 transition"
+                        aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+                <a href="index.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Home</span>
+                </a>
+                <a href="products.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Browse Shop</span>
+                </a>
+                <a href="contact.html" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-headset"></i>
+                    <span>Contact Support</span>
+                </a>
+            </div>
+
+            <!-- Popular Links -->
+            <div class="card max-w-lg mx-auto">
+                <h2 class="text-xl font-bold mb-4">Popular Pages</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="products.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        <i class="fas fa-dumbbell text-primary-600 text-xl"></i>
+                        <span class="font-semibold text-left">All Products</span>
+                    </a>
+                    <a href="about.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        <i class="fas fa-info-circle text-primary-600 text-xl"></i>
+                        <span class="font-semibold text-left">About Us</span>
+                    </a>
+                    <a href="blog.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        <i class="fas fa-newspaper text-primary-600 text-xl"></i>
+                        <span class="font-semibold text-left">Blog</span>
+                    </a>
+                    <a href="pricing.html"
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        <i class="fas fa-tags text-primary-600 text-xl"></i>
+                        <span class="font-semibold text-left">Pricing</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Error Code -->
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-8">
+                Error Code: 404 | Page Not Found
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-400 mb-4">Your trusted partner for premium home fitness equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="products.html" class="text-gray-400 hover:text-white transition">Products</a></li>
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white transition">Blog</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Get in touch with Stackly. Our expert team is here to help with your fitness equipment needs.">
+    <link rel="icon" href="assets/images/logo/favicon.png">
+    <meta name="keywords" content="contact stackly, fitness equipment support, customer service, store location">
+    <title>Contact Us - Stackly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {}
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <!-- Navigation (Standardized) -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="index-2.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home 2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                    <a href="blog.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Login</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Theme Toggle -->
+                    <button type="button"
+                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <a href="account.html"
+                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-wishlist-count>0</span>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+
+                    <!-- Login -->
+                    <a href="login.html" class="hidden lg:block btn btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button"
+                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
+        <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
+        <div
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home</a>
+                    <a href="index-2.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home
+                        2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Deals</a>
+                    <a href="blog.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Account</a>
+                    <a href="login.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Login</a>
+
+                    <!-- Mobile Actions Divider -->
+                    <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+
+                    <!-- Mobile Additional Actions -->
+                    <div class="flex items-center gap-4">
+                        <!-- Mobile Wishlist -->
+                        <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                            <div
+                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="far fa-heart"></i>
+                                <span
+                                    class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                                    data-wishlist-count>0</span>
+                            </div>
+                            <span>Wishlist</span>
+                        </a>
+
+                        <!-- Mobile Theme Toggle -->
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                            data-theme-toggle>
+                            <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                            <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="pt-32 pb-12 bg-gradient-to-br from-primary-50 to-purple-50 dark:from-slate-900 dark:to-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-5xl font-black mb-4">Get In Touch</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300">We're here to help! Reach out with any questions or
+                    concerns</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-3 gap-12">
+
+                <!-- Contact Information -->
+                <aside class="lg:col-span-1">
+                    <h2 class="text-2xl font-bold mb-6">Contact Information</h2>
+
+                    <div class="space-y-6 mb-8">
+                        <!-- Address -->
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary-600 dark:text-primary-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Visit Our Store</h3>
+                                <p class="text-gray-600 dark:text-gray-400">123 Fitness Street<br>New York, NY
+                                    10001<br>United States</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-green-600 dark:text-green-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Call Us</h3>
+                                <p class="text-gray-600 dark:text-gray-400">
+                                    <a href="tel:+15551234567" class="hover:text-primary-600 transition">+1 (555)
+                                        123-4567</a><br>
+                                    <span class="text-sm">Mon-Fri 9AM-6PM EST</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Email Us</h3>
+                                <p class="text-gray-600 dark:text-gray-400">
+                                    <a href="mailto:support@stackly.com"
+                                        class="hover:text-primary-600 transition">support@stackly.com</a><br>
+                                    <span class="text-sm">24/7 response time</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours -->
+                    <div class="card">
+                        <h3 class="font-bold mb-4">Business Hours</h3>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">Monday - Friday:</span>
+                                <span class="font-semibold">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">Saturday:</span>
+                                <span class="font-semibold">10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">Sunday:</span>
+                                <span class="font-semibold">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h3 class="font-bold mb-4">Follow Us</h3>
+                        <div class="flex gap-3">
+                            <a href="#"
+                                class="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                                aria-label="Facebook">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                                aria-label="Twitter">
+                                <i class="fab fa-twitter text-xl"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                                aria-label="Instagram">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#"
+                                class="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 hover:text-white transition"
+                                aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Contact Form -->
+                <main class="lg:col-span-2">
+                    <div class="card">
+                        <h2 class="text-2xl font-bold mb-6">Send Us A Message</h2>
+
+                        <!-- TODO: CUSTOMIZATION - Form Handling
+                             Option 1: Formspree
+                             - Sign up at formspree.io
+                             - Create a new form and copy the endpoint URL
+                             - Paste it into the 'action' attribute below
+                             
+                             Option 2: Netlify Forms
+                             - Ensure the 'netlify' attribute is present (already added)
+                             - Valid when deploying to Netlify
+                        -->
+                        <form data-validate action="https://formspree.io/f/your_form_id" method="POST" netlify>
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" id="firstName" class="form-input" required placeholder="John">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" id="lastName" class="form-input" required placeholder="Doe">
+                                </div>
+                            </div>
+
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" class="form-input" required
+                                        placeholder="john@example.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567">
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <select id="subject" class="form-select" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="product">Product Question</option>
+                                    <option value="order">Order Support</option>
+                                    <option value="return">Returns & Exchanges</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-6">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea id="message" class="form-textarea" required
+                                    placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+
+                            <div class="flex items-start gap-3 mb-6">
+                                <input type="checkbox" id="terms"
+                                    class="w-5 h-5 rounded border-gray-300 text-primary-600 focus:ring-primary-500 mt-1">
+                                <label for="terms" class="text-sm text-gray-600 dark:text-gray-400">
+                                    I agree to the <a href="#" class="text-primary-600 hover:underline">Privacy
+                                        Policy</a> and consent to Stackly storing my submitted information
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg px-8">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                                * Required fields. We'll respond within 24 hours.
+                            </p>
+                        </form>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="bg-gray-100 dark:bg-slate-800 h-96">
+        <div class="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+            <!-- Google Maps Embed Placeholder -->
+            <div class="text-center">
+                <i class="fas fa-map-marked-alt text-6xl text-gray-400 dark:text-gray-500 mb-4"></i>
+                <p class="text-gray-600 dark:text-gray-400 font-semibold">Google Maps Integration</p>
+                <p class="text-sm text-gray-500 dark:text-gray-500">Replace with actual Google Maps iframe</p>
+            </div>
+            <!-- 
+      To add actual Google Maps:
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=YOUR_EMBED_URL" 
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      -->
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-400">Quick answers to common questions</p>
+                </div>
+
+                <div data-accordion>
+                    <!-- FAQ 1 -->
+                    <div class="border-b border-gray-200 dark:border-gray-700" data-accordion-item>
+                        <button type="button" class="w-full py-6 flex items-center justify-between text-left"
+                            data-accordion-trigger>
+                            <span class="font-bold text-lg">What are your shipping options?</span>
+                            <i class="fas fa-chevron-down text-primary-600 transition-transform"></i>
+                        </button>
+                        <div class="overflow-hidden" style="max-height: 0; transition: max-height 0.3s;"
+                            data-accordion-content>
+                            <p class="pb-6 text-gray-600 dark:text-gray-400">
+                                We offer free standard shipping on all orders over $99. Express shipping is available
+                                for an additional fee. Most orders arrive within 2-3 business days for standard shipping
+                                and 1-2 days for express.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="border-b border-gray-200 dark:border-gray-700" data-accordion-item>
+                        <button type="button" class="w-full py-6 flex items-center justify-between text-left"
+                            data-accordion-trigger>
+                            <span class="font-bold text-lg">What is your return policy?</span>
+                            <i class="fas fa-chevron-down text-primary-600 transition-transform"></i>
+                        </button>
+                        <div class="overflow-hidden" style="max-height: 0; transition: max-height 0.3s;"
+                            data-accordion-content>
+                            <p class="pb-6 text-gray-600 dark:text-gray-400">
+                                We offer a 30-day money-back guarantee on all products. If you're not completely
+                                satisfied, simply return the item in its original condition for a full refund or
+                                exchange.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="border-b border-gray-200 dark:border-gray-700" data-accordion-item>
+                        <button type="button" class="w-full py-6 flex items-center justify-between text-left"
+                            data-accordion-trigger>
+                            <span class="font-bold text-lg">Do you offer product warranties?</span>
+                            <i class="fas fa-chevron-down text-primary-600 transition-transform"></i>
+                        </button>
+                        <div class="overflow-hidden" style="max-height: 0; transition: max-height 0.3s;"
+                            data-accordion-content>
+                            <p class="pb-6 text-gray-600 dark:text-gray-400">
+                                Yes! All products come with a manufacturer's warranty. Most items include a 1-2 year
+                                warranty, with some premium products offering lifetime warranties. Check individual
+                                product pages for specific warranty details.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="border-b border-gray-200 dark:border-gray-700" data-accordion-item>
+                        <button type="button" class="w-full py-6 flex items-center justify-between text-left"
+                            data-accordion-trigger>
+                            <span class="font-bold text-lg">Can I track my order?</span>
+                            <i class="fas fa-chevron-down text-primary-600 transition-transform"></i>
+                        </button>
+                        <div class="overflow-hidden" style="max-height: 0; transition: max-height 0.3s;"
+                            data-accordion-content>
+                            <p class="pb-6 text-gray-600 dark:text-gray-400">
+                                Absolutely! Once your order ships, you'll receive a tracking number via email. You can
+                                also log into your account dashboard to view real-time tracking information for all your
+                                orders.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="border-b border-gray-200 dark:border-gray-700" data-accordion-item>
+                        <button type="button" class="w-full py-6 flex items-center justify-between text-left"
+                            data-accordion-trigger>
+                            <span class="font-bold text-lg">Do you offer assembly services?</span>
+                            <i class="fas fa-chevron-down text-primary-600 transition-transform"></i>
+                        </button>
+                        <div class="overflow-hidden" style="max-height: 0; transition: max-height 0.3s;"
+                            data-accordion-content>
+                            <p class="pb-6 text-gray-600 dark:text-gray-400">
+                                Yes! We offer professional assembly services for larger equipment like treadmills and
+                                home gyms. This service can be added during checkout. All products also come with
+                                detailed assembly instructions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Still have questions?</p>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-book"></i>
+                        <span>View Full FAQ</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

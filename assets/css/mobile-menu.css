@@ -1,0 +1,30 @@
+/* Mobile Menu Logic */
+[data-mobile-menu] {
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+}
+
+[data-mobile-menu].active {
+    pointer-events: auto;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+[data-mobile-overlay] {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+[data-mobile-overlay].active {
+    opacity: 1;
+}
+
+[data-mobile-menu]>div:last-child {
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+[data-mobile-menu].active>div:last-child {
+    transform: translateX(0);
+}

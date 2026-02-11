@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fitness insights, workout guides, and equipment reviews from Stackly experts.">
+    <link rel="icon" href="assets/images/logo/favicon.png">
+    <title>Fitness Insights & News - Stackly</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: 'var(--primary-50)',
+                            100: 'var(--primary-100)',
+                            200: 'var(--primary-200)',
+                            300: 'var(--primary-300)',
+                            400: 'var(--primary-400)',
+                            500: 'var(--primary-500)',
+                            600: 'var(--primary-600)',
+                            700: 'var(--primary-700)',
+                            800: 'var(--primary-800)',
+                            900: 'var(--primary-900)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+        data-navbar>
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2">
+                    <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-10 w-auto block dark:hidden">
+                    <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-10 w-auto hidden dark:block">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home</a>
+                    <a href="index-2.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Home 2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Deals</a>
+                    <a href="blog.html" class="text-primary-600 font-semibold">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary-600 transition">Account</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-4">
+
+                    <!-- Theme Toggle -->
+                    <button type="button"
+                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
+                        data-theme-toggle aria-label="Toggle theme">
+                        <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                    </button>
+
+                    <!-- Wishlist -->
+                    <a href="account.html"
+                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-wishlist-count>0</span>
+                    </a>
+
+                    <!-- Cart -->
+                    <a href="cart.html"
+                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
+                        <span
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hidden"
+                            data-cart-count>0</span>
+                    </a>
+
+                    <!-- Login -->
+                    <a href="login.html" class="hidden lg:block btn btn-primary">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button"
+                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
+        <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
+        <div
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <span class="text-xl font-bold gradient-text">Menu</span>
+                    <button type="button"
+                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                        data-mobile-menu-toggle>
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <nav class="flex flex-col gap-4">
+                    <a href="index.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home</a>
+                    <a href="index-2.html" class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Home
+                        2</a>
+                    <a href="products.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Shop</a>
+                    <a href="categories.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Categories</a>
+                    <a href="deals.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Deals</a>
+                    <a href="blog.html" class="text-primary-600 font-semibold text-lg">Blog</a>
+                    <a href="account.html"
+                        class="text-gray-700 dark:text-gray-300 text-lg hover:text-primary-600">Account</a>
+
+                    <!-- Mobile Actions Divider -->
+                    <div class="h-px bg-gray-200 dark:bg-gray-700 my-2"></div>
+
+                    <!-- Mobile Additional Actions -->
+                    <div class="flex items-center gap-4">
+                        <!-- Mobile Wishlist -->
+                        <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+                            <div
+                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                                <i class="far fa-heart"></i>
+                                <span
+                                    class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
+                                    data-wishlist-count>0</span>
+                            </div>
+                            <span>Wishlist</span>
+                        </a>
+
+                        <!-- Mobile Theme Toggle -->
+                        <button type="button"
+                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
+                            data-theme-toggle>
+                            <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
+                            <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-900 dark:to-slate-800">
+        <div class="container mx-auto px-4 text-center">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 text-sm font-semibold mb-6">Fitness
+                Hub</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black mb-6 text-gray-900 dark:text-white">Fitness Insights
+                & News</h1>
+            <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                Expert tips, workout guides, and in-depth equipment reviews to help you build your dream home gym.
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Article 1 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/dumbbells.png" alt="Dumbbells"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-primary-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Equipment</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Oct 15, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>5 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            Top 5 Home Gym Essentials for 2026</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Building a home gym? Here are the
+                            5 must-have pieces of equipment to get the best workout in limited space.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/hero-treadmill.png" alt="Treadmill"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Cardio</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Oct 12, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>7 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            Treadmill vs. Outdoor Running</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Is running on a treadmill as
+                            effective as hitting the pavement? We break down the pros and cons of each.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/yogamat.png" alt="Yoga Mat"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Wellness</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Oct 08, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>10 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            The Ultimate Guide to Yoga at Home</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Start your yoga journey with this
+                            comprehensive guide to poses, mats, and setting up your sanctuary.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/bike.png" alt="Exercise Bike"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Training</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Oct 05, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>6 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            Spin Class 101: Getting Started</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Everything you need to know before
+                            your first spin session, from bike setup to essential gear.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/foam-roller.png" alt="Foam Roller"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Recovery</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Oct 01, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>4 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            Recovery 101: Why It Matters</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Don't skip the cool down! Learn
+                            why foam rolling and stretching are crucial for muscle growth.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article
+                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    <div class="relative aspect-video overflow-hidden">
+                        <img src="assets/images/products/resistance-bands.png" alt="Resistance Bands"
+                            class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
+                            loading="lazy">
+                        <div
+                            class="absolute top-4 left-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
+                            Strength</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-500 dark:text-gray-400 mb-3 flex items-center gap-2">
+                            <i class="far fa-calendar"></i> Sep 28, 2026
+                            <span class="w-1 h-1 bg-gray-300 rounded-full"></span>
+                            <span>8 min read</span>
+                        </div>
+                        <h2
+                            class="text-xl font-bold mb-3 text-gray-900 dark:text-white group-hover:text-primary-600 transition">
+                            Building Strength with Bands</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">Underestimate resistance bands?
+                            Think again. Here is a full body workout you can do anywhere.</p>
+                        <a href="#"
+                            class="inline-flex items-center text-primary-600 font-semibold hover:gap-2 transition-all">
+                            Read Article <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-12 gap-2">
+                <a href="#"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-600 text-white font-bold">1</a>
+                <a href="#"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">2</a>
+                <a href="#"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">3</a>
+                <span class="w-10 h-10 flex items-center justify-center text-gray-400">...</span>
+                <a href="#"
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-900 pt-16 pb-8 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+                <!-- About -->
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-6">
+                        <img src="assets/images/logo/logo-light.png" alt="Stackly" class="h-8 w-auto block dark:hidden">
+                        <img src="assets/images/logo/logo-dark.png" alt="Stackly" class="h-8 w-auto hidden dark:block">
+                    </a>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Your trusted partner for premium home fitness
+                        equipment. Transform
+                        your fitness journey today.</p>
+                    <div class="flex gap-3">
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="products.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Products</a>
+                        </li>
+                        <li><a href="blog.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Blog</a>
+                        </li>
+                        <li><a href="contact.html"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Shipping
+                                Info</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Returns
+                                & Exchanges</a></li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">FAQ</a>
+                        </li>
+                        <li><a href="#"
+                                class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white transition">Privacy
+                                Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-white">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                            <span class="text-gray-600 dark:text-gray-400">123 Fitness Street, New York, NY 10001</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-phone text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-primary-500"></i>
+                            <span class="text-gray-600 dark:text-gray-400">support@stackly.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">© 2026 Stackly. All rights reserved.</p>
+                    <div class="flex gap-6">
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Terms
+                            of Service</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-white text-sm transition">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

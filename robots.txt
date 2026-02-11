@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard-admin.html
+Disallow: /dashboard-seller.html
+Disallow: /account.html
+Disallow: /checkout.html
+Disallow: /cart.html
+Disallow: /assets/
+Disallow: /cgi-bin/
+
+Sitemap: https://www.stackly-fitness.com/sitemap.xml

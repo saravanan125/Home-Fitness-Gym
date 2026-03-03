@@ -18,18 +18,49 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                extend: {}
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        }
+                    }
+                }
             }
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 transition-colors">
+<body class="bg-gray-50 dark:bg-neutral-950 transition-colors">
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -60,16 +91,13 @@
                 <div class="flex items-center gap-4">
 
                     <!-- Theme Toggle -->
-                    <button type="button"
-                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="hidden lg:flex btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
                     <!-- Wishlist -->
-                    <a href="account.html"
-                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="account.html" class="hidden lg:flex relative btn-icon">
                         <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -77,8 +105,7 @@
                     </a>
 
                     <!-- Cart -->
-                    <a href="cart.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -92,9 +119,7 @@
                     </a>
 
                     <!-- Mobile Menu Toggle -->
-                    <button type="button"
-                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="lg:hidden btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                     </button>
                 </div>
@@ -106,13 +131,11 @@
     <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
         <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
         <div
-            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-neutral-900 shadow-xl transform translate-x-full transition-transform duration-300">
             <div class="p-6">
                 <div class="flex items-center justify-between mb-8">
                     <span class="text-xl font-bold gradient-text">Menu</span>
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -139,8 +162,7 @@
                     <div class="flex items-center gap-4">
                         <!-- Mobile Wishlist -->
                         <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-                            <div
-                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                            <div class="relative btn-icon">
                                 <i class="far fa-heart"></i>
                                 <span
                                     class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -150,9 +172,7 @@
                         </a>
 
                         <!-- Mobile Theme Toggle -->
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                            data-theme-toggle>
+                        <button type="button" class="btn-icon" data-theme-toggle>
                             <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                             <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                         </button>
@@ -187,24 +207,24 @@
                             Dashboard
                         </a>
                         <a href="#" data-tab-target="#orders"
-                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <i class="fas fa-box w-5"></i>
                             Order History
                         </a>
                         <a href="#" data-tab-target="#wishlist"
-                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <i class="far fa-heart w-5"></i>
                             Wishlist
                         </a>
                         <a href="#" data-tab-target="#messages"
-                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <i class="fas fa-envelope w-5"></i>
                             Messages
                             <span
                                 class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span>
                         </a>
                         <a href="#" data-tab-target="#profile"
-                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <i class="fas fa-user-cog w-5"></i>
                             Profile Settings
                         </a>
@@ -286,7 +306,7 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-left">
                                 <thead
-                                    class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700">
+                                    class="bg-gray-50 dark:bg-neutral-800 border-b border-gray-200 dark:border-gray-700">
                                     <tr>
                                         <th class="p-4 font-semibold text-gray-600 dark:text-gray-400">Order ID</th>
                                         <th class="p-4 font-semibold text-gray-600 dark:text-gray-400">Date</th>
@@ -296,7 +316,7 @@
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                    <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition">
+                                    <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50 transition">
                                         <td class="p-4 font-medium text-gray-900 dark:text-white">#ORD-73920</td>
                                         <td class="p-4 text-gray-600 dark:text-gray-400">Feb 06, 2026</td>
                                         <td class="p-4 font-medium text-gray-900 dark:text-white">$349.00</td>
@@ -345,7 +365,7 @@
                     <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Messages</h2>
                     <div class="space-y-4">
                         <div
-                            class="card p-4 border-l-4 border-primary-500 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="card p-4 border-l-4 border-primary-500 cursor-pointer hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <div class="flex justify-between mb-2">
                                 <h4 class="font-bold">Order #ORD-73920 Update</h4>
                                 <span class="text-xs text-gray-500">Today, 10:30 AM</span>
@@ -354,7 +374,7 @@
                                 for shipping. Track your package...</p>
                         </div>
                         <div
-                            class="card p-4 border-l-4 border-gray-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800 transition">
+                            class="card p-4 border-l-4 border-gray-300 cursor-pointer hover:bg-gray-50 dark:hover:bg-neutral-800 transition">
                             <div class="flex justify-between mb-2">
                                 <h4 class="font-bold">Welcome to Stackly!</h4>
                                 <span class="text-xs text-gray-500">Feb 01, 2026</span>
@@ -432,20 +452,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

@@ -1,21 +1,13 @@
 /**
- * Handles mobile navigation functionality including
- * menu toggling, overlay interaction, and accessibility.
- * @class
+ * Mobile Navigation Logic
  */
 class MobileNav {
-    /**
-     * Initialize mobile navigation elements.
-     * Searches for toggles and the menu container.
-     */
     constructor() {
         this.menuToggles = document.querySelectorAll('[data-mobile-menu-toggle]');
         this.mobileMenu = document.querySelector('[data-mobile-menu]');
 
-        // Find overlay (first child) and panel (last child)
         if (this.mobileMenu) {
             this.overlay = this.mobileMenu.querySelector('[data-mobile-overlay]');
-            // Find the panel: Try specific class first, then fallback to last child
             this.mobilePanel = this.mobileMenu.querySelector('.bg-white') || this.mobileMenu.lastElementChild;
         }
 
@@ -24,13 +16,10 @@ class MobileNav {
         }
     }
 
-    /**
-     * Set up event listeners for toggles, overlay, and keyboard.
-     */
     init() {
         this.menuToggles.forEach(toggle => {
-            toggle.addEventListener('click', (e) => {
-                e.preventDefault();
+            toggle.addEventListener('click', (event) => {
+                event.preventDefault();
                 this.toggle();
             });
         });
@@ -41,29 +30,19 @@ class MobileNav {
             });
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') this.close();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') this.close();
         });
     }
 
-    /**
-     * Toggle the menu's open/closed state.
-     */
     toggle() {
-        // Check if explicitly open via style or class
         const isOpen = this.mobileMenu.classList.contains('active') ||
             this.mobileMenu.style.visibility === 'visible';
         isOpen ? this.close() : this.open();
     }
 
-    /**
-     * Open the mobile menu.
-     * Applies visibility, z-index, and animation classes.
-     */
     open() {
         this.mobileMenu.classList.add('active');
-
-        // Force visibility immediately
         this.mobileMenu.style.visibility = 'visible';
         this.mobileMenu.style.opacity = '1';
         this.mobileMenu.style.pointerEvents = 'auto';
@@ -73,24 +52,16 @@ class MobileNav {
             this.overlay.style.opacity = '1';
         }
 
-        // Slide in the panel (Force transform)
         if (this.mobilePanel) {
             this.mobilePanel.style.transform = 'translateX(0)';
-            // Ensure background color is set in case CSS fails
             this.mobilePanel.style.backgroundColor = getComputedStyle(document.body).getPropertyValue('--bg-primary') || '#ffffff';
         }
 
         document.body.style.overflow = 'hidden';
     }
 
-    /**
-     * Close the mobile menu.
-     * Hides elements and restores body scroll.
-     */
     close() {
         this.mobileMenu.classList.remove('active');
-
-        // Fade out
         this.mobileMenu.style.opacity = '0';
         this.mobileMenu.style.pointerEvents = 'none';
 
@@ -99,12 +70,10 @@ class MobileNav {
             this.overlay.style.opacity = '0';
         }
 
-        // Slide out the panel
         if (this.mobilePanel) {
             this.mobilePanel.style.transform = 'translateX(100%)';
         }
 
-        // Wait for transition to finish before hiding layout
         setTimeout(() => {
             if (!this.mobileMenu.classList.contains('active')) {
                 this.mobileMenu.style.visibility = 'hidden';
@@ -115,62 +84,37 @@ class MobileNav {
     }
 }
 
-// ============================================
-// Shopping Cart
-// ============================================
 /**
- * Manages the shopping cart functionality.
- * Handles adding/removing items, updating local storage, and UI synchronization.
- * @class
+ * Shopping Cart Logic
  */
 class ShoppingCart {
-    /**
-     * Initialize the shopping cart.
-     * Loads data from localStorage and sets up listeners.
-     */
     constructor() {
         this.cart = JSON.parse(localStorage.getItem('cart')) || [];
         this.updateCartCount();
         this.setupEventListeners();
     }
 
-    /**
-     * Attach click listeners for "Add to Cart" and "Remove" buttons.
-     * Uses event delegation on the document.
-     */
     setupEventListeners() {
-        // Add to cart buttons
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('[data-add-to-cart]')) {
-                const btn = e.target.closest('[data-add-to-cart]');
-                const productId = btn.dataset.productId;
-                const productName = btn.dataset.productName;
-                const productPrice = parseFloat(btn.dataset.productPrice);
-                const productImage = btn.dataset.productImage;
-
-                this.addToCart({
-                    id: productId,
-                    name: productName,
-                    price: productPrice,
-                    image: productImage,
+        document.addEventListener('click', (event) => {
+            const addToCartBtn = event.target.closest('[data-add-to-cart]');
+            if (addToCartBtn) {
+                const product = {
+                    id: addToCartBtn.dataset.productId,
+                    name: addToCartBtn.dataset.productName,
+                    price: parseFloat(addToCartBtn.dataset.productPrice),
+                    image: addToCartBtn.dataset.productImage,
                     quantity: 1
-                });
+                };
+                this.addToCart(product);
             }
 
-            // Remove from cart
-            if (e.target.closest('[data-remove-from-cart]')) {
-                const btn = e.target.closest('[data-remove-from-cart]');
-                const productId = btn.dataset.productId;
-                this.removeFromCart(productId);
+            const removeFromCartBtn = event.target.closest('[data-remove-from-cart]');
+            if (removeFromCartBtn) {
+                this.removeFromCart(removeFromCartBtn.dataset.productId);
             }
         });
     }
 
-    /**
-     * Add a product to the cart.
-     * Updates quantity if item exists, otherwise adds new item.
-     * @param {Object} product - The product object to add.
-     */
     addToCart(product) {
         const existingItem = this.cart.find(item => item.id === product.id);
 
@@ -205,19 +149,10 @@ class ShoppingCart {
         });
     }
 
-    getCart() {
-        return this.cart;
-    }
-
-    getTotalPrice() {
-        return this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    }
-
     showNotification(message, type = 'info') {
-        // Simple notification (can be enhanced with a toast library)
         const notification = document.createElement('div');
-        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${type === 'success' ? 'bg-green-500' : 'bg-blue-500'
-            } text-white animate-fade-in`;
+        const bgColor = type === 'success' ? 'bg-green-500' : 'bg-blue-500';
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${bgColor} text-white animate-fade-in`;
         notification.textContent = message;
         document.body.appendChild(notification);
 
@@ -228,13 +163,8 @@ class ShoppingCart {
     }
 }
 
-// ============================================
-// Wishlist
-// ============================================
 /**
- * Manages the wishlist functionality.
- * toggle items, check status, and sync with localStorage.
- * @class
+ * Wishlist Logic
  */
 class Wishlist {
     constructor() {
@@ -243,44 +173,31 @@ class Wishlist {
         this.setupEventListeners();
     }
 
-    /**
-     * Attach click listeners for "Toggle Wishlist" buttons.
-     */
     setupEventListeners() {
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('[data-toggle-wishlist]')) {
-                const btn = e.target.closest('[data-toggle-wishlist]');
-                const productId = btn.dataset.productId;
-                const productName = btn.dataset.productName;
-                const productPrice = btn.dataset.productPrice;
-                const productImage = btn.dataset.productImage;
-
-                this.toggleWishlist({
-                    id: productId,
-                    name: productName,
-                    price: productPrice,
-                    image: productImage
-                }, btn);
+        document.addEventListener('click', (event) => {
+            const toggleBtn = event.target.closest('[data-toggle-wishlist]');
+            if (toggleBtn) {
+                const product = {
+                    id: toggleBtn.dataset.productId,
+                    name: toggleBtn.dataset.productName,
+                    price: toggleBtn.dataset.productPrice,
+                    image: toggleBtn.dataset.productImage
+                };
+                this.toggleWishlist(product, toggleBtn);
             }
         });
     }
 
-    /**
-     * Toggle a product in/out of the wishlist.
-     * Updates button state and shows notification.
-     * @param {Object} product - Product to toggle.
-     * @param {HTMLElement} btn - The button that triggered the toggle.
-     */
-    toggleWishlist(product, btn) {
+    toggleWishlist(product, button) {
         const index = this.wishlist.findIndex(item => item.id === product.id);
 
         if (index > -1) {
             this.wishlist.splice(index, 1);
-            btn.classList.remove('active');
+            button.classList.remove('active');
             this.showNotification('Removed from wishlist', 'info');
         } else {
             this.wishlist.push(product);
-            btn.classList.add('active');
+            button.classList.add('active');
             this.showNotification('Added to wishlist!', 'success');
         }
 
@@ -301,14 +218,10 @@ class Wishlist {
         });
     }
 
-    isInWishlist(productId) {
-        return this.wishlist.some(item => item.id === productId);
-    }
-
     showNotification(message, type) {
         const notification = document.createElement('div');
-        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${type === 'success' ? 'bg-green-500' : 'bg-blue-500'
-            } text-white animate-fade-in`;
+        const bgColor = type === 'success' ? 'bg-green-500' : 'bg-blue-500';
+        notification.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${bgColor} text-white animate-fade-in`;
         notification.textContent = message;
         document.body.appendChild(notification);
 
@@ -319,13 +232,8 @@ class Wishlist {
     }
 }
 
-// ============================================
-// Product Comparison
-// ============================================
 /**
- * Manages product comparison functionality.
- * Allows comparing up to 4 products.
- * @class
+ * Product Comparison Logic
  */
 class ProductComparison {
     constructor() {
@@ -335,37 +243,36 @@ class ProductComparison {
     }
 
     setupEventListeners() {
-        document.addEventListener('click', (e) => {
-            if (e.target.closest('[data-toggle-compare]')) {
-                const btn = e.target.closest('[data-toggle-compare]');
-                const productId = btn.dataset.productId;
-                this.toggleCompare(productId, btn);
+        document.addEventListener('click', (event) => {
+            const toggleBtn = event.target.closest('[data-toggle-compare]');
+            if (toggleBtn) {
+                this.toggleCompare(toggleBtn.dataset.productId, toggleBtn);
             }
         });
     }
 
-    toggleCompare(productId, btn) {
+    toggleCompare(productId, button) {
         const index = this.compareList.indexOf(productId);
 
         if (index > -1) {
             this.compareList.splice(index, 1);
-            btn.classList.remove('active');
+            button.classList.remove('active');
         } else {
             if (this.compareList.length >= this.maxCompare) {
                 alert(`You can compare up to ${this.maxCompare} products at a time.`);
                 return;
             }
             this.compareList.push(productId);
-            btn.classList.add('active');
+            button.classList.add('active');
         }
 
         localStorage.setItem('compareList', JSON.stringify(this.compareList));
     }
 }
 
-// ============================================
-// Accordion Component
-// ============================================
+/**
+ * Accordion Component
+ */
 class Accordion {
     constructor(element) {
         this.accordion = element;
@@ -374,12 +281,12 @@ class Accordion {
     }
 
     init() {
-        this.items.forEach((item, index) => {
-            const trigger = item.querySelector('[data-accordion-trigger]');
-            const content = item.querySelector('[data-accordion-content]');
+        this.items.forEach((accordionItem) => {
+            const trigger = accordionItem.querySelector('[data-accordion-trigger]');
+            const content = accordionItem.querySelector('[data-accordion-content]');
 
             trigger.addEventListener('click', () => {
-                this.toggle(item, content);
+                this.toggle(accordionItem, content);
             });
         });
     }
@@ -387,14 +294,12 @@ class Accordion {
     toggle(item, content) {
         const isActive = item.classList.contains('active');
 
-        // Close all items (for single-open mode)
         this.items.forEach(i => {
             i.classList.remove('active');
             const c = i.querySelector('[data-accordion-content]');
             c.style.maxHeight = null;
         });
 
-        // Open clicked item if it wasn't active
         if (!isActive) {
             item.classList.add('active');
             content.style.maxHeight = content.scrollHeight + 'px';
@@ -402,14 +307,13 @@ class Accordion {
     }
 }
 
-// ============================================
-// Tabs Component
-// ============================================
+/**
+ * Tabs Component
+ */
 class Tabs {
     constructor(element) {
         this.tabsContainer = element;
         this.triggers = this.tabsContainer.querySelectorAll('[data-tab-trigger]');
-        // Look for panels globally since they are not children of the tab list
         this.panels = document.querySelectorAll('[data-tab-panel]');
         this.init();
     }
@@ -424,24 +328,16 @@ class Tabs {
     }
 
     showTab(targetId) {
-        // Hide all panels
-        this.panels.forEach(panel => {
-            panel.classList.add('hidden');
-        });
+        this.panels.forEach(panel => panel.classList.add('hidden'));
 
-        // Remove active from all triggers in this container
         this.triggers.forEach(trigger => {
             trigger.classList.remove('active', 'border-primary-500', 'text-primary-600');
             trigger.classList.add('border-transparent', 'text-gray-500');
         });
 
-        // Show target panel
         const targetPanel = document.querySelector(`[data-tab-panel="${targetId}"]`);
-        if (targetPanel) {
-            targetPanel.classList.remove('hidden');
-        }
+        if (targetPanel) targetPanel.classList.remove('hidden');
 
-        // Activate clicked trigger
         const activeTrigger = this.tabsContainer.querySelector(`[data-tab-trigger="${targetId}"]`);
         if (activeTrigger) {
             activeTrigger.classList.add('active', 'border-primary-500', 'text-primary-600');
@@ -450,9 +346,9 @@ class Tabs {
     }
 }
 
-// ============================================
-// Modal Component
-// ============================================
+/**
+ * Modal Component
+ */
 class Modal {
     constructor(modalId) {
         this.modal = document.querySelector(`[data-modal="${modalId}"]`);
@@ -463,18 +359,16 @@ class Modal {
     }
 
     init() {
-        this.closeButtons.forEach(btn => {
-            btn.addEventListener('click', () => this.close());
+        this.closeButtons.forEach(closeBtn => {
+            closeBtn.addEventListener('click', () => this.close());
         });
 
-        // Close on overlay click
-        this.modal.addEventListener('click', (e) => {
-            if (e.target === this.modal) this.close();
+        this.modal.addEventListener('click', (event) => {
+            if (event.target === this.modal) this.close();
         });
 
-        // Close on escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && this.isOpen()) this.close();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && this.isOpen()) this.close();
         });
     }
 
@@ -495,16 +389,16 @@ class Modal {
     }
 }
 
-// ============================================
-// Smooth Scroll
-// ============================================
+/**
+ * Smooth Scroll
+ */
 function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
+        anchor.addEventListener('click', function (event) {
             const href = this.getAttribute('href');
             if (href === '#') return;
 
-            e.preventDefault();
+            event.preventDefault();
             const target = document.querySelector(href);
             if (target) {
                 target.scrollIntoView({
@@ -516,9 +410,9 @@ function initSmoothScroll() {
     });
 }
 
-// ============================================
-// Form Validation
-// ============================================
+/**
+ * Form Validation
+ */
 function validateForm(form) {
     const inputs = form.querySelectorAll('[required]');
     let isValid = true;
@@ -528,7 +422,6 @@ function validateForm(form) {
             isValid = false;
             input.classList.add('border-red-500');
 
-            // Add error message
             let error = input.parentElement.querySelector('.error-message');
             if (!error) {
                 error = document.createElement('span');
@@ -546,69 +439,50 @@ function validateForm(form) {
     return isValid;
 }
 
-// ============================================
-// Initialize Everything
-// ============================================
+/**
+ * Initialization
+ */
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize components
     new MobileNav();
     window.cart = new ShoppingCart();
     window.wishlist = new Wishlist();
     window.comparison = new ProductComparison();
 
-    // Initialize accordions
-    document.querySelectorAll('[data-accordion]').forEach(accordion => {
-        new Accordion(accordion);
-    });
+    document.querySelectorAll('[data-accordion]').forEach(accordion => new Accordion(accordion));
+    document.querySelectorAll('[data-tabs]').forEach(tabs => new Tabs(tabs));
 
-    // Initialize tabs
-    document.querySelectorAll('[data-tabs]').forEach(tabs => {
-        new Tabs(tabs);
-    });
-
-    // Initialize modals
     document.querySelectorAll('[data-modal-trigger]').forEach(trigger => {
         trigger.addEventListener('click', () => {
-            const modalId = trigger.dataset.modalTrigger;
-            const modal = new Modal(modalId);
+            const modal = new Modal(trigger.dataset.modalTrigger);
             modal.open();
         });
     });
 
-    // Initialize smooth scroll
     initSmoothScroll();
 
-    // Form validation on submit
     document.querySelectorAll('form[data-validate]').forEach(form => {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', (event) => {
             if (!validateForm(form)) {
-                e.preventDefault();
+                event.preventDefault();
             }
         });
     });
 
-    // Navbar scroll effect
-    let lastScroll = 0;
     const navbar = document.querySelector('[data-navbar]');
-
     if (navbar) {
         window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-
-            if (currentScroll > 100) {
+            if (window.scrollY > 100) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
             }
-
-            lastScroll = currentScroll;
         });
     }
 });
 
-// ============================================
-// Flash Sale Countdown Timer
-// ============================================
+/**
+ * Countdown Timer
+ */
 function initCountdown() {
     const hoursEl = document.getElementById('countdown-hours');
     const minutesEl = document.getElementById('countdown-minutes');
@@ -624,7 +498,6 @@ function initCountdown() {
         const distance = endTime - now;
 
         if (distance < 0) {
-            // Countdown finished - reset to 24 hours
             const newEndTime = new Date().getTime() + (24 * 60 * 60 * 1000);
             initCountdown();
             return;
@@ -639,17 +512,12 @@ function initCountdown() {
         secondsEl.textContent = String(seconds).padStart(2, '0');
     }
 
-    // Update immediately
     updateCountdown();
-
-    // Update every second
     setInterval(updateCountdown, 1000);
 }
 
-// Initialize countdown when DOM is ready
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initCountdown);
 } else {
     initCountdown();
 }
-

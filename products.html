@@ -26,6 +26,32 @@
             theme: {
                 extend: {
                     colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
                         primary: {
                             50: 'var(--primary-50)',
                             100: 'var(--primary-100)',
@@ -44,6 +70,8 @@
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
@@ -51,7 +79,7 @@
 
     <!-- Navigation (reused from index.html) -->
     <!-- Navigation (Standardized) -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -85,16 +113,13 @@
                 <div class="flex items-center gap-4">
 
                     <!-- Theme Toggle -->
-                    <button type="button"
-                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="hidden lg:flex btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
                     <!-- Wishlist -->
-                    <a href="account.html"
-                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="account.html" class="hidden lg:flex relative btn-icon">
                         <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -102,8 +127,7 @@
                     </a>
 
                     <!-- Cart -->
-                    <a href="cart.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -117,9 +141,7 @@
                     </a>
 
                     <!-- Mobile Menu Toggle -->
-                    <button type="button"
-                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="lg:hidden btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                     </button>
                 </div>
@@ -131,13 +153,11 @@
     <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
         <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
         <div
-            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-neutral-900 shadow-xl transform translate-x-full transition-transform duration-300">
             <div class="p-6">
                 <div class="flex items-center justify-between mb-8">
                     <span class="text-xl font-bold gradient-text">Menu</span>
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -164,8 +184,7 @@
                     <div class="flex items-center gap-4">
                         <!-- Mobile Wishlist -->
                         <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-                            <div
-                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                            <div class="relative btn-icon">
                                 <i class="far fa-heart"></i>
                                 <span
                                     class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -175,9 +194,7 @@
                         </a>
 
                         <!-- Mobile Theme Toggle -->
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                            data-theme-toggle>
+                        <button type="button" class="btn-icon" data-theme-toggle>
                             <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                             <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                         </button>
@@ -188,7 +205,8 @@
     </div>
 
     <!-- Page Header -->
-    <section class="pt-32 pb-12 bg-gradient-to-br from-primary-50 to-purple-50 dark:from-slate-900 dark:to-slate-800">
+    <section
+        class="pt-32 pb-12 bg-gradient-to-br from-primary-50 to-purple-50 dark:from-neutral-900 dark:to-neutral-800">
         <div class="container mx-auto px-4">
             <div class="max-w-3xl">
                 <nav class="flex items-center gap-2 text-sm mb-6" aria-label="Breadcrumb">
@@ -205,7 +223,7 @@
     </section>
 
     <!-- Products Section -->
-    <section class="section-padding bg-white dark:bg-slate-900">
+    <section class="section-padding bg-white dark:bg-neutral-900">
         <div class="container mx-auto px-4">
             <div class="grid lg:grid-cols-4 gap-8">
 
@@ -367,13 +385,11 @@
 
                             <div class="flex gap-2">
                                 <button type="button"
-                                    class="w-10 h-10 rounded-lg bg-primary-100 dark:bg-primary-900 text-primary-600 flex items-center justify-center"
+                                    class="btn-icon bg-primary-100 dark:bg-primary-900 text-primary-600"
                                     aria-label="Grid view">
                                     <i class="fas fa-th"></i>
                                 </button>
-                                <button type="button"
-                                    class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 flex items-center justify-center hover:bg-gray-200"
-                                    aria-label="List view">
+                                <button type="button" class="btn-icon" aria-label="List view">
                                     <i class="fas fa-list"></i>
                                 </button>
                             </div>
@@ -394,8 +410,7 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="1"
                                     data-product-name="Adjustable Dumbbells Set" data-product-price="199.99"
                                     data-product-image="assets/images/products/dumbbells.png"
@@ -440,8 +455,7 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="2" data-product-name="Smart Treadmill Pro"
                                     data-product-price="899.99"
                                     data-product-image="assets/images/products/treadmill.png"
@@ -449,8 +463,7 @@
                                     <i
                                         class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                                 </button>
-                                <a href="comparison.html"
-                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                     title="Compare">
                                     <i
                                         class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -491,16 +504,14 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="3" data-product-name="Premium Yoga Mat"
                                     data-product-price="49.99" data-product-image="assets/images/products/yogamat.png"
                                     aria-label="Add to wishlist">
                                     <i
                                         class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                                 </button>
-                                <a href="comparison.html"
-                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                     title="Compare">
                                     <i
                                         class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -541,8 +552,7 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="4" data-product-name="Resistance Bands Set"
                                     data-product-price="29.99"
                                     data-product-image="assets/images/products/resistance-bands.png"
@@ -550,8 +560,7 @@
                                     <i
                                         class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                                 </button>
-                                <a href="comparison.html"
-                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                     title="Compare">
                                     <i
                                         class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -592,8 +601,7 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="5" data-product-name="Kettlebell Set"
                                     data-product-price="149.99"
                                     data-product-image="assets/images/products/kettlebell.png"
@@ -601,8 +609,7 @@
                                     <i
                                         class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                                 </button>
-                                <a href="comparison.html"
-                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                     title="Compare">
                                     <i
                                         class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -642,8 +649,7 @@
                                             loading="lazy">
                                     </div>
                                 </a>
-                                <button type="button"
-                                    class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                                <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                     data-toggle-wishlist data-product-id="6" data-product-name="Foam Roller Premium"
                                     data-product-price="34.99"
                                     data-product-image="assets/images/products/foam-roller.png"
@@ -651,8 +657,7 @@
                                     <i
                                         class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                                 </button>
-                                <a href="comparison.html"
-                                    class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                                <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                     title="Compare">
                                     <i
                                         class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -741,20 +746,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

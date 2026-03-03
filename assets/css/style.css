@@ -1,4 +1,4 @@
-/* =========================================================================
+﻿/* =========================================================================
    Home Fitness Equipment Marketplace - Global Styles
    =========================================================================
    TABLE OF CONTENTS:
@@ -97,20 +97,7 @@
 }
 
 /* Dark Mode Variables */
-[data-theme="dark"] {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --bg-tertiary: #334155;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --text-tertiary: #94a3b8;
-    --border-color: #334155;
-    --card-bg: #1e293b;
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6);
-}
+
 
 /* Global Styles */
 * {
@@ -317,6 +304,77 @@ a:hover {
     color: white;
 }
 
+/* Social & Icon Buttons */
+.btn-social {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-lg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background-color: var(--bg-primary);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+}
+
+.btn-social:hover {
+    background-color: var(--primary-600);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-lg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--gray-100);
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+
+.dark .btn-icon {
+    background-color: var(--gray-800);
+    color: var(--gray-300);
+}
+
+.btn-icon:hover {
+    background-color: var(--gray-200);
+}
+
+.dark .btn-icon:hover {
+    background-color: var(--gray-700);
+}
+
+.btn-action {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-action:hover {
+    color: white;
+}
+
+.btn-action.wishlist:hover {
+    background-color: var(--error);
+}
+
+.btn-action.compare:hover {
+    background-color: var(--primary-500);
+}
+
 /* Card Styles */
 .card {
     background: var(--card-bg);
@@ -339,10 +397,7 @@ a:hover {
     box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
 }
 
-[data-theme="dark"] .card-glass {
-    background: rgba(30, 41, 59, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
+
 
 /* Badge Styles */
 .badge {
@@ -374,25 +429,7 @@ a:hover {
     color: #991b1b;
 }
 
-[data-theme="dark"] .badge-primary {
-    background: var(--primary-900);
-    color: var(--primary-300);
-}
 
-[data-theme="dark"] .badge-success {
-    background: #064e3b;
-    color: #6ee7b7;
-}
-
-[data-theme="dark"] .badge-warning {
-    background: #78350f;
-    color: #fcd34d;
-}
-
-[data-theme="dark"] .badge-error {
-    background: #7f1d1d;
-    color: #fca5a5;
-}
 
 /* Form Styles */
 .form-group {
@@ -502,13 +539,7 @@ a:hover {
     border-radius: var(--radius-md);
 }
 
-[data-theme="dark"] .skeleton {
-    background: linear-gradient(90deg,
-            var(--gray-800) 0%,
-            var(--gray-700) 50%,
-            var(--gray-800) 100%);
-    background-size: 200% 100%;
-}
+
 
 /* Gradient Text */
 .gradient-text {
@@ -529,21 +560,6 @@ a:hover {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: var(--spacing-xl);
-}
-
-/* RTL Support */
-[dir="rtl"] {
-    direction: rtl;
-}
-
-[dir="rtl"] .ml-auto {
-    margin-left: 0;
-    margin-right: auto;
-}
-
-[dir="rtl"] .mr-auto {
-    margin-right: 0;
-    margin-left: auto;
 }
 
 /* Responsive */
@@ -625,13 +641,6 @@ a:hover {
     z-index: 10000 !important;
 }
 
-/* Dark mode override */
-[data-theme="dark"] [data-mobile-menu]>div:last-child {
-    background-color: #0f172a !important;
-    /* Slate 900 */
-    color: #ffffff !important;
-}
-
 [data-mobile-menu].active>div:last-child {
     transform: translateX(0);
 }
@@ -648,10 +657,16 @@ a:hover {
 [data-mobile-overlay].active {
     opacity: 1;
 }
+
 /* Auto Scrolling Brands */
 @keyframes scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .animate-scroll {

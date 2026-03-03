@@ -22,6 +22,32 @@
             theme: {
                 extend: {
                     colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
                         primary: {
                             50: 'var(--primary-50)',
                             100: 'var(--primary-100)',
@@ -42,15 +68,17 @@
 
     <!-- Custom Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+<body class="bg-gray-50 dark:bg-neutral-950 transition-colors duration-300">
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -82,16 +110,13 @@
                 <div class="flex items-center gap-4">
 
                     <!-- Theme Toggle -->
-                    <button type="button"
-                        class="hidden lg:flex w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="hidden lg:flex btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
                     <!-- Wishlist -->
-                    <a href="account.html"
-                        class="hidden lg:flex relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="account.html" class="hidden lg:flex relative btn-icon">
                         <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -99,8 +124,7 @@
                     </a>
 
                     <!-- Cart -->
-                    <a href="cart.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -114,9 +138,7 @@
                     </a>
 
                     <!-- Mobile Menu Toggle -->
-                    <button type="button"
-                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="lg:hidden btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                     </button>
                 </div>
@@ -128,13 +150,11 @@
     <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
         <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
         <div
-            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-neutral-900 shadow-xl transform translate-x-full transition-transform duration-300">
             <div class="p-6">
                 <div class="flex items-center justify-between mb-8">
                     <span class="text-xl font-bold gradient-text">Menu</span>
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -160,8 +180,7 @@
                     <div class="flex items-center gap-4">
                         <!-- Mobile Wishlist -->
                         <a href="account.html" class="flex items-center gap-2 text-gray-700 dark:text-gray-300">
-                            <div
-                                class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                            <div class="relative btn-icon">
                                 <i class="far fa-heart"></i>
                                 <span
                                     class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -171,9 +190,7 @@
                         </a>
 
                         <!-- Mobile Theme Toggle -->
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                            data-theme-toggle>
+                        <button type="button" class="btn-icon" data-theme-toggle>
                             <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                             <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                         </button>
@@ -184,7 +201,7 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="pt-32 pb-16 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-900 dark:to-slate-800">
+    <section class="pt-32 pb-16 bg-gradient-to-br from-indigo-50 to-white dark:from-neutral-900 dark:to-neutral-800">
         <div class="container mx-auto px-4 text-center">
             <span
                 class="inline-block py-1 px-3 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 text-sm font-semibold mb-6">Fitness
@@ -204,7 +221,7 @@
 
                 <!-- Article 1 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/dumbbells.png" alt="Dumbbells"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -233,7 +250,7 @@
 
                 <!-- Article 2 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/hero-treadmill.png" alt="Treadmill"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -262,7 +279,7 @@
 
                 <!-- Article 3 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/yogamat.png" alt="Yoga Mat"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -291,7 +308,7 @@
 
                 <!-- Article 4 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/bike.png" alt="Exercise Bike"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -320,7 +337,7 @@
 
                 <!-- Article 5 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/foam-roller.png" alt="Foam Roller"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -349,7 +366,7 @@
 
                 <!-- Article 6 -->
                 <article
-                    class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
+                    class="bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition group">
                     <div class="relative aspect-video overflow-hidden">
                         <img src="assets/images/products/resistance-bands.png" alt="Resistance Bands"
                             class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700"
@@ -383,12 +400,12 @@
                 <a href="#"
                     class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary-600 text-white font-bold">1</a>
                 <a href="#"
-                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">2</a>
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-neutral-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-700 transition">2</a>
                 <a href="#"
-                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">3</a>
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-neutral-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-700 transition">3</a>
                 <span class="w-10 h-10 flex items-center justify-center text-gray-400">...</span>
                 <a href="#"
-                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+                    class="w-10 h-10 flex items-center justify-center rounded-lg bg-white dark:bg-neutral-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-700 transition">
                     <i class="fas fa-chevron-right"></i>
                 </a>
             </div>
@@ -410,20 +427,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

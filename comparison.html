@@ -21,6 +21,32 @@
             theme: {
                 extend: {
                     colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
                         primary: {
                             50: '#f0f9ff',
                             100: '#e0f2fe',
@@ -41,15 +67,17 @@
 
     <!-- Custom Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 transition-colors text-gray-900 dark:text-white">
+<body class="bg-gray-50 dark:bg-neutral-950 transition-colors text-gray-900 dark:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -70,14 +98,11 @@
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle>
+                    <button type="button" class="btn-icon" data-theme-toggle>
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
-                    <a href="cart.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -89,7 +114,7 @@
     </nav>
 
     <!-- Header -->
-    <div class="bg-gray-100 dark:bg-slate-800 pt-32 pb-12 text-center">
+    <div class="bg-gray-100 dark:bg-neutral-800 pt-32 pb-12 text-center">
         <div class="container mx-auto px-4">
             <h1 class="text-4xl font-bold mb-4">Compare Products</h1>
             <p class="text-xl text-gray-600 dark:text-gray-400">See side-by-side specifications to make the right
@@ -106,7 +131,7 @@
                         <tr>
                             <th class="p-4 w-1/4 border-b dark:border-gray-700"></th>
                             <th
-                                class="p-4 w-1/4 border-b dark:border-gray-700 bg-white dark:bg-slate-800 rounded-t-xl align-bottom pb-8">
+                                class="p-4 w-1/4 border-b dark:border-gray-700 bg-white dark:bg-neutral-800 rounded-t-xl align-bottom pb-8">
                                 <div class="flex flex-col items-center">
                                     <img src="assets/images/products/treadmill.png" alt="Treadmill"
                                         class="h-32 object-contain mb-4">
@@ -136,16 +161,16 @@
                                     </div>
                                     <h3 class="font-bold text-lg text-center text-gray-500">Add Product</h3>
                                     <button
-                                        class="mt-4 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 w-full">Select</button>
+                                        class="mt-4 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-neutral-800 w-full">Select</button>
                                 </div>
                             </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         <!-- Rating -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Rating</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center">
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center">
                                 <span class="text-yellow-500"><i class="fas fa-star"></i> 4.8</span> (120 reviews)
                             </td>
                             <td class="p-4 text-center">
@@ -154,37 +179,37 @@
                             <td class="p-4 text-center text-gray-400">-</td>
                         </tr>
                         <!-- Usage -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Best For</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center">Cardio, Endurance, Running</td>
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center">Cardio, Endurance, Running</td>
                             <td class="p-4 text-center">Cardio, Legs, High Intensity</td>
                             <td class="p-4 text-center text-gray-400">-</td>
                         </tr>
                         <!-- Weight Capacity -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Max User Weight</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center">300 lbs</td>
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center">300 lbs</td>
                             <td class="p-4 text-center">280 lbs</td>
                             <td class="p-4 text-center text-gray-400">-</td>
                         </tr>
                         <!-- Connectivity -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Connectivity</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center">Bluetooth, WiFi, App Sync</td>
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center">Bluetooth, WiFi, App Sync</td>
                             <td class="p-4 text-center">Bluetooth, LCD Monitor</td>
                             <td class="p-4 text-center text-gray-400">-</td>
                         </tr>
                         <!-- Warranty -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Warranty</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center">5 Years Frame, 2 Years Motor</td>
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center">5 Years Frame, 2 Years Motor</td>
                             <td class="p-4 text-center">2 Years Frame, 1 Year Parts</td>
                             <td class="p-4 text-center text-gray-400">-</td>
                         </tr>
                         <!-- Shipping -->
-                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50">
                             <td class="p-4 font-bold text-gray-500 uppercase text-sm">Shipping</td>
-                            <td class="p-4 bg-white dark:bg-slate-800 text-center text-green-500 font-bold">Free
+                            <td class="p-4 bg-white dark:bg-neutral-800 text-center text-green-500 font-bold">Free
                                 Shipping</td>
                             <td class="p-4 text-center text-green-500 font-bold">Free Shipping</td>
                             <td class="p-4 text-center text-gray-400">-</td>
@@ -215,20 +240,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

@@ -19,18 +19,49 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                extend: {}
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        }
+                    }
+                }
             }
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 transition-colors">
+<body class="bg-gray-50 dark:bg-neutral-950 transition-colors">
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -56,23 +87,19 @@
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
-                    <a href="account.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="account.html" class="relative btn-icon">
                         <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
                             data-wishlist-count>0</span>
                     </a>
 
-                    <a href="cart.html"
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -84,9 +111,7 @@
                         <span>Login</span>
                     </a>
 
-                    <button type="button"
-                        class="lg:hidden w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="lg:hidden btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                     </button>
                 </div>
@@ -113,7 +138,7 @@
                 <!-- Gallery -->
                 <div class="space-y-4">
                     <div
-                        class="aspect-square bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg flex items-center justify-center group relative">
+                        class="aspect-square bg-white dark:bg-neutral-800 rounded-2xl overflow-hidden shadow-lg flex items-center justify-center group relative">
                         <!-- Main Image -->
                         <img id="main-product-image" src="assets/images/products/treadmill.png"
                             alt="Pro Series Treadmill X1" class="w-full h-full object-cover">
@@ -124,25 +149,25 @@
                     </div>
                     <div class="grid grid-cols-4 gap-4">
                         <button
-                            class="aspect-square rounded-xl bg-white dark:bg-slate-800 border-2 border-primary-600 p-0 overflow-hidden flex items-center justify-center transition-all hover:border-primary-600 focus:border-primary-600">
+                            class="aspect-square rounded-xl bg-white dark:bg-neutral-800 border-2 border-primary-600 p-0 overflow-hidden flex items-center justify-center transition-all hover:border-primary-600 focus:border-primary-600">
                             <img src="assets/images/products/treadmill.png" alt="Treadmill"
                                 class="w-full h-full object-cover"
                                 onclick="document.getElementById('main-product-image').src=this.src; document.querySelectorAll('.grid button').forEach(b => b.classList.remove('border-primary-600', 'border-2')); this.parentElement.classList.add('border-primary-600', 'border-2')">
                         </button>
                         <button
-                            class="aspect-square rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
+                            class="aspect-square rounded-xl bg-white dark:bg-neutral-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
                             <img src="assets/images/products/treadmill-console.png" alt="Treadmill Console"
                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition"
                                 onclick="document.getElementById('main-product-image').src=this.src; document.querySelectorAll('.grid button').forEach(b => b.classList.remove('border-primary-600', 'border-2')); this.parentElement.classList.add('border-primary-600', 'border-2')">
                         </button>
                         <button
-                            class="aspect-square rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
+                            class="aspect-square rounded-xl bg-white dark:bg-neutral-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
                             <img src="assets/images/products/treadmill-side.png" alt="Treadmill Side View"
                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition"
                                 onclick="document.getElementById('main-product-image').src=this.src; document.querySelectorAll('.grid button').forEach(b => b.classList.remove('border-primary-600', 'border-2')); this.parentElement.classList.add('border-primary-600', 'border-2')">
                         </button>
                         <button
-                            class="aspect-square rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
+                            class="aspect-square rounded-xl bg-white dark:bg-neutral-800 border border-gray-200 dark:border-gray-700 p-0 overflow-hidden flex items-center justify-center hover:border-primary-600 transition-all">
                             <img src="assets/images/products/treadmill-deck.png" alt="Treadmill Running Deck"
                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition"
                                 onclick="document.getElementById('main-product-image').src=this.src; document.querySelectorAll('.grid button').forEach(b => b.classList.remove('border-primary-600', 'border-2')); this.parentElement.classList.add('border-primary-600', 'border-2')">
@@ -193,11 +218,13 @@
 
                     <div class="flex flex-col sm:flex-row gap-4 mb-8">
                         <div class="flex items-center border border-gray-300 dark:border-gray-600 rounded-lg">
-                            <button class="px-4 py-3 hover:bg-gray-100 dark:hover:bg-slate-800 transition rounded-l-lg"
+                            <button
+                                class="px-4 py-3 hover:bg-gray-100 dark:hover:bg-neutral-800 transition rounded-l-lg"
                                 onclick="this.nextElementSibling.value = Math.max(1, parseInt(this.nextElementSibling.value) - 1)">-</button>
                             <input type="number" value="1" min="1"
                                 class="w-16 text-center bg-transparent border-none focus:ring-0">
-                            <button class="px-4 py-3 hover:bg-gray-100 dark:hover:bg-slate-800 transition rounded-r-lg"
+                            <button
+                                class="px-4 py-3 hover:bg-gray-100 dark:hover:bg-neutral-800 transition rounded-r-lg"
                                 onclick="this.previousElementSibling.value = parseInt(this.previousElementSibling.value) + 1">+</button>
                         </div>
                         <button class="btn btn-primary flex-1 py-3 text-lg shadow-lg shadow-primary-500/30"
@@ -315,7 +342,7 @@
                     <div class="grid lg:grid-cols-3 gap-8">
                         <!-- Review Summary -->
                         <div class="col-span-1">
-                            <div class="card bg-gray-50 dark:bg-slate-800 border-none sticky top-32">
+                            <div class="card bg-gray-50 dark:bg-neutral-800 border-none sticky top-32">
                                 <h3 class="text-4xl font-black mb-2">4.8</h3>
                                 <div class="flex text-yellow-500 text-sm mb-2">
                                     <i class="fas fa-star"></i>
@@ -538,20 +565,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

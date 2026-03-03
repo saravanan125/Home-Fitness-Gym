@@ -18,18 +18,49 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                extend: {}
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        }
+                    }
+                }
             }
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body class="bg-gray-50 dark:bg-slate-900 transition-colors">
+<body class="bg-gray-50 dark:bg-neutral-950 transition-colors">
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -42,23 +73,20 @@
                 </a>
 
                 <div class="flex items-center gap-4">
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
                     <!-- Notifications -->
-                    <button
-                        class="relative w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <button class="relative btn-icon">
                         <i class="far fa-bell text-gray-700 dark:text-gray-300"></i>
                         <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
                     </button>
 
                     <!-- Seller Avatar -->
                     <div
-                        class="w-10 h-10 rounded-full bg-gray-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden cursor-pointer border-2 border-primary-500">
+                        class="w-10 h-10 rounded-full bg-gray-200 dark:bg-neutral-700 flex items-center justify-center overflow-hidden cursor-pointer border-2 border-primary-500">
                         <i class="fas fa-store text-gray-500 dark:text-gray-400"></i>
                     </div>
                 </div>
@@ -79,34 +107,34 @@
                         Dashboard
                     </a>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-box-open w-5"></i>
                         Products
                     </a>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-shopping-bag w-5"></i>
                         Orders
                         <span class="ml-auto bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
                     </a>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-users w-5"></i>
                         Customers
                     </a>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-wallet w-5"></i>
                         Earnings
                     </a>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-chart-bar w-5"></i>
                         Analytics
                     </a>
                     <div class="h-px bg-gray-200 dark:bg-gray-700 my-4"></div>
                     <a href="#"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-neutral-800 transition">
                         <i class="fas fa-cog w-5"></i>
                         Settings
                     </a>
@@ -194,7 +222,7 @@
                     <div class="card lg:col-span-2 min-h-[300px] flex flex-col">
                         <div class="flex justify-between items-center mb-6">
                             <h3 class="font-bold text-lg">Sales Overview</h3>
-                            <select class="form-select bg-gray-50 dark:bg-slate-800 border-none text-sm py-1">
+                            <select class="form-select bg-gray-50 dark:bg-neutral-800 border-none text-sm py-1">
                                 <option>Last 7 Days</option>
                                 <option>Last 30 Days</option>
                                 <option>This Year</option>
@@ -275,7 +303,7 @@
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left">
-                            <thead class="bg-gray-50 dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700">
+                            <thead class="bg-gray-50 dark:bg-neutral-800 border-b border-gray-200 dark:border-gray-700">
                                 <tr>
                                     <th class="p-4 font-semibold text-gray-600 dark:text-gray-400">Order ID</th>
                                     <th class="p-4 font-semibold text-gray-600 dark:text-gray-400">Customer</th>
@@ -286,7 +314,7 @@
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50 transition">
                                     <td class="p-4 font-medium">#ORD-001</td>
                                     <td class="p-4">
                                         <div class="flex items-center gap-2">
@@ -303,7 +331,7 @@
                                     </td>
                                     <td class="p-4 text-sm text-gray-500">2 mins ago</td>
                                 </tr>
-                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-800/50 transition">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-neutral-800/50 transition">
                                     <td class="p-4 font-medium">#ORD-002</td>
                                     <td class="p-4">
                                         <div class="flex items-center gap-2">

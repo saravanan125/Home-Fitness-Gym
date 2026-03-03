@@ -18,16 +18,47 @@
         tailwind.config = {
             darkMode: 'class',
             theme: {
-                extend: {}
+                extend: {
+                    colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        }
+                    }
+                }
             }
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body
-    class="bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 min-h-screen flex flex-col">
+    class="bg-gradient-to-br from-primary-50 via-purple-50 to-pink-50 dark:from-neutral-900 dark:via-neutral-800 dark:to-neutral-900 min-h-screen flex flex-col">
 
     <!-- Simple Navigation -->
     <nav class="py-6">
@@ -51,7 +82,7 @@
                     aria-hidden="true">404</div>
                 <div class="absolute inset-0 flex items-center justify-center">
                     <div
-                        class="w-48 h-48 bg-white dark:bg-slate-800 rounded-full shadow-2xl flex items-center justify-center animate-pulse">
+                        class="w-48 h-48 bg-white dark:bg-neutral-800 rounded-full shadow-2xl flex items-center justify-center animate-pulse">
                         <i class="fas fa-dumbbell text-primary-600 text-6xl"></i>
                     </div>
                 </div>
@@ -68,7 +99,7 @@
                 <label for="search404" class="sr-only">Search</label>
                 <div class="relative">
                     <input type="text" id="search404"
-                        class="w-full px-6 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none pr-12"
+                        class="w-full px-6 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-neutral-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none pr-12"
                         placeholder="Search for products...">
                     <button type="button"
                         class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary-600 text-white rounded-lg flex items-center justify-center hover:bg-primary-700 transition"
@@ -99,22 +130,22 @@
                 <h2 class="text-xl font-bold mb-4">Popular Pages</h2>
                 <div class="grid grid-cols-2 gap-4">
                     <a href="products.html"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-neutral-700 transition">
                         <i class="fas fa-dumbbell text-primary-600 text-xl"></i>
                         <span class="font-semibold text-left">All Products</span>
                     </a>
                     <a href="about.html"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-neutral-700 transition">
                         <i class="fas fa-info-circle text-primary-600 text-xl"></i>
                         <span class="font-semibold text-left">About Us</span>
                     </a>
                     <a href="blog.html"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-neutral-700 transition">
                         <i class="fas fa-newspaper text-primary-600 text-xl"></i>
                         <span class="font-semibold text-left">Blog</span>
                     </a>
                     <a href="pricing.html"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-neutral-700 transition">
                         <i class="fas fa-tags text-primary-600 text-xl"></i>
                         <span class="font-semibold text-left">Pricing</span>
                     </a>
@@ -142,20 +173,16 @@
                     <p class="text-gray-400 mb-4">Your trusted partner for premium home fitness equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>

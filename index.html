@@ -30,6 +30,32 @@
             theme: {
                 extend: {
                     colors: {
+                        gray: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
+                        neutral: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#121212',
+                            950: '#050505',
+                        },
                         primary: {
                             50: 'var(--primary-50)',
                             100: 'var(--primary-100)',
@@ -50,6 +76,8 @@
 
     <!-- Custom Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -96,7 +124,7 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
+    <nav class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 transition-all"
         data-navbar>
         <div class="container mx-auto px-4">
             <div class="flex items-center justify-between h-20">
@@ -130,16 +158,13 @@
                 <div class="flex items-center gap-4">
 
                     <!-- Theme Toggle -->
-                    <button type="button"
-                        class="hidden lg:flex w-11 h-11 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition"
-                        data-theme-toggle aria-label="Toggle theme">
+                    <button type="button" class="hidden lg:flex btn-icon" data-theme-toggle aria-label="Toggle theme">
                         <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                         <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                     </button>
 
                     <!-- Wishlist -->
-                    <a href="account.html"
-                        class="hidden lg:flex relative w-11 h-11 rounded-lg bg-gray-100 dark:bg-gray-800 items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="account.html" class="hidden lg:flex relative btn-icon">
                         <i class="far fa-heart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -147,8 +172,7 @@
                     </a>
 
                     <!-- Cart -->
-                    <a href="cart.html"
-                        class="relative w-11 h-11 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <a href="cart.html" class="relative btn-icon">
                         <i class="fas fa-shopping-cart text-gray-700 dark:text-gray-300"></i>
                         <span
                             class="absolute -top-1 -right-1 w-5 h-5 bg-primary-500 text-white text-xs rounded-full flex items-center justify-center hidden"
@@ -162,9 +186,7 @@
                     </a>
 
                     <!-- Mobile Menu Toggle -->
-                    <button type="button"
-                        class="lg:hidden w-11 h-11 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="lg:hidden btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                     </button>
                 </div>
@@ -176,13 +198,11 @@
     <div class="fixed inset-0 z-40 lg:hidden" data-mobile-menu>
         <div class="fixed inset-0 bg-black/50" data-mobile-overlay></div>
         <div
-            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-slate-900 shadow-xl transform translate-x-full transition-transform duration-300">
+            class="fixed top-0 right-0 bottom-0 w-80 bg-white dark:bg-neutral-900 shadow-xl transform translate-x-full transition-transform duration-300">
             <div class="p-6">
                 <div class="flex items-center justify-between mb-8">
                     <span class="text-xl font-bold gradient-text">Menu</span>
-                    <button type="button"
-                        class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                        data-mobile-menu-toggle>
+                    <button type="button" class="btn-icon" data-mobile-menu-toggle>
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
@@ -221,9 +241,7 @@
                         </a>
 
                         <!-- Mobile Theme Toggle -->
-                        <button type="button"
-                            class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center"
-                            data-theme-toggle>
+                        <button type="button" class="btn-icon" data-theme-toggle>
                             <i class="fas fa-sun text-gray-700 dark:text-gray-300 hidden" data-theme-icon="sun"></i>
                             <i class="fas fa-moon text-gray-700 dark:text-gray-300" data-theme-icon="moon"></i>
                         </button>
@@ -238,7 +256,7 @@
 
         <!-- Hero Section -->
         <section
-            class="relative min-h-screen flex items-start lg:items-center pt-35 pb-20 lg:pt-32 lg:pb-32 overflow-hidden bg-gray-50 dark:bg-slate-900">
+            class="relative min-h-screen flex items-start lg:items-center pt-35 pb-20 lg:pt-32 lg:pb-32 overflow-hidden bg-gray-50 dark:bg-neutral-900">
 
             <!-- Background Pattern -->
             <div class="absolute inset-0 z-0 opacity-40 dark:opacity-20">
@@ -266,7 +284,7 @@
                     <!-- Left Content -->
                     <div class="animate-fade-in relative">
                         <div
-                            class="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-full shadow-sm border border-gray-100 dark:border-gray-700">
+                            class="inline-flex items-center gap-2 mb-6 px-4 py-2 bg-white/80 dark:bg-neutral-800/80 backdrop-blur-sm rounded-full shadow-sm border border-gray-100 dark:border-gray-700">
                             <span class="flex h-2 w-2 rounded-full bg-green-500 animate-ping"></span>
                             <span class="text-sm font-bold text-primary-600 tracking-wide uppercase">New Collection
                                 2026</span>
@@ -292,7 +310,7 @@
                                 <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                             <a href="#categories"
-                                class="px-8 py-4 rounded-xl font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-2">
+                                class="px-8 py-4 rounded-xl font-bold text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-neutral-800 transition flex items-center gap-2">
                                 <i class="fas fa-play-circle text-primary-500 text-xl"></i>
                                 <span>Watch Demo</span>
                             </a>
@@ -319,7 +337,7 @@
                     <div class="relative lg:h-[600px] flex items-center justify-center animate-slide-in">
                         <!-- Main Image with Blob Mask -->
                         <div
-                            class="relative w-full max-w-lg aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 ease-out z-10 border-4 border-white dark:border-slate-800">
+                            class="relative w-full max-w-lg aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-700 ease-out z-10 border-4 border-white dark:border-neutral-800">
                             <img src="assets/images/products/hero-treadmill.png" alt="Pro Series X1 Treadmill"
                                 class="w-full h-full object-cover" loading="lazy">
 
@@ -338,7 +356,7 @@
                         </div>
 
                         <!-- Floating Elements -->
-                        <div class="absolute top-20 -right-4 z-20 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl animate-bounce"
+                        <div class="absolute top-20 -right-4 z-20 bg-white dark:bg-neutral-800 p-4 rounded-2xl shadow-xl animate-bounce"
                             style="animation-duration: 3s;">
                             <div class="flex items-center gap-3">
                                 <div
@@ -352,7 +370,7 @@
                             </div>
                         </div>
 
-                        <div class="absolute bottom-32 -left-8 z-20 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl animate-bounce"
+                        <div class="absolute bottom-32 -left-8 z-20 bg-white dark:bg-neutral-800 p-4 rounded-2xl shadow-xl animate-bounce"
                             style="animation-duration: 4s;">
                             <div class="flex items-center gap-3">
                                 <div
@@ -375,7 +393,7 @@
 
 
         <!-- Categories Section -->
-        <section id="categories" class="section-padding bg-white dark:bg-slate-900">
+        <section id="categories" class="section-padding bg-white dark:bg-neutral-900">
             <div class="container mx-auto px-4">
 
                 <div class="text-center mb-16">
@@ -440,7 +458,7 @@
         </section>
 
         <!-- Trust Badges / Social Proof Section -->
-        <section class="py-12 bg-white dark:bg-slate-900 border-y border-gray-200 dark:border-gray-800">
+        <section class="py-12 bg-white dark:bg-neutral-900 border-y border-gray-200 dark:border-gray-800">
             <div class="container mx-auto px-4">
                 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
 
@@ -500,7 +518,7 @@
 
 
         <!-- Featured Products -->
-        <section class="section-padding bg-gray-50 dark:bg-slate-800">
+        <section class="section-padding bg-gray-50 dark:bg-neutral-800">
             <div class="container mx-auto px-4">
 
                 <div class="flex items-center justify-between mb-12">
@@ -524,8 +542,7 @@
                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                     loading="lazy">
                             </div>
-                            <button type="button"
-                                class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                            <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                 data-toggle-wishlist data-product-id="1" data-product-name="Adjustable Dumbbells Set"
                                 data-product-price="199.99" data-product-image="assets/images/products/dumbbells.png">
                                 <i
@@ -564,15 +581,13 @@
                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                     loading="lazy">
                             </div>
-                            <button type="button"
-                                class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                            <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                 data-toggle-wishlist data-product-id="2" data-product-name="Smart Treadmill Pro"
                                 data-product-price="899.99" data-product-image="assets/images/products/treadmill.png">
                                 <i
                                     class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                             </button>
-                            <a href="comparison.html"
-                                class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                            <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                 title="Compare">
                                 <i
                                     class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -610,15 +625,13 @@
                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                     loading="lazy">
                             </div>
-                            <button type="button"
-                                class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition group/btn"
+                            <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                 data-toggle-wishlist data-product-id="3" data-product-name="Premium Yoga Mat"
                                 data-product-price="49.99" data-product-image="https://via.placeholder.com/400">
                                 <i
                                     class="far fa-heart text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
                             </button>
-                            <a href="comparison.html"
-                                class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition group/btn"
+                            <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                 title="Compare">
                                 <i
                                     class="fas fa-balance-scale text-gray-900 dark:text-white group-hover/btn:text-white transition-colors"></i>
@@ -655,15 +668,13 @@
                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                                     loading="lazy">
                             </div>
-                            <button type="button"
-                                class="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-red-500 hover:text-white transition"
+                            <button type="button" class="absolute top-3 right-3 btn-action wishlist group/btn"
                                 data-toggle-wishlist data-product-id="4" data-product-name="Resistance Bands Set"
                                 data-product-price="29.99" data-product-image="https://via.placeholder.com/400">
                                 <i
                                     class="far fa-heart text-gray-900 dark:text-white group-hover:text-white transition-colors"></i>
                             </button>
-                            <a href="comparison.html"
-                                class="absolute top-14 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-lg hover:bg-primary-500 hover:text-white transition"
+                            <a href="comparison.html" class="absolute top-14 right-3 btn-action compare group/btn"
                                 title="Compare">
                                 <i class="fas fa-balance-scale"></i>
                             </a>
@@ -695,7 +706,7 @@
         </section>
 
         <!-- Shop by Goal Section -->
-        <section class="section-padding bg-white dark:bg-slate-900">
+        <section class="section-padding bg-white dark:bg-neutral-900">
             <div class="container mx-auto px-4">
 
                 <div class="text-center mb-12">
@@ -812,9 +823,9 @@
         </section>
 
 
-        <!-- Testimonials Section - UPGRADED -->
+        <!-- Testimonials Section -->
         <section
-            class="section-padding bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-900 dark:to-slate-800">
+            class="section-padding bg-gradient-to-br from-gray-50 to-gray-100 dark:from-neutral-900 dark:to-neutral-800">
             <div class="container mx-auto px-4">
 
                 <div class="text-center mb-16">
@@ -828,7 +839,7 @@
 
                 <div class="grid md:grid-cols-3 gap-8">
 
-                    <!-- Testimonial 1 - Enhanced -->
+                    <!-- Testimonial 1 -->
                     <div class="relative group">
                         <!-- Quote Icon Background -->
                         <div class="absolute -top-4 -left-4 text-6xl text-primary-200 dark:text-primary-900 opacity-50">
@@ -836,7 +847,7 @@
                         </div>
 
                         <div
-                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-primary-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-slate-800">
+                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-primary-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-neutral-800">
                             <!-- Verified Badge -->
                             <div
                                 class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
@@ -876,7 +887,7 @@
                         </div>
                     </div>
 
-                    <!-- Testimonial 2 - Enhanced -->
+                    <!-- Testimonial 2 -->
                     <div class="relative group">
                         <!-- Quote Icon Background -->
                         <div class="absolute -top-4 -left-4 text-6xl text-orange-200 dark:text-orange-900 opacity-50">
@@ -884,7 +895,7 @@
                         </div>
 
                         <div
-                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-orange-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-slate-800">
+                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-orange-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-neutral-800">
                             <!-- Verified Badge -->
                             <div
                                 class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
@@ -924,7 +935,7 @@
                         </div>
                     </div>
 
-                    <!-- Testimonial 3 - Enhanced -->
+                    <!-- Testimonial 3 -->
                     <div class="relative group">
                         <!-- Quote Icon Background -->
                         <div class="absolute -top-4 -left-4 text-6xl text-purple-200 dark:text-purple-900 opacity-50">
@@ -932,7 +943,7 @@
                         </div>
 
                         <div
-                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-purple-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-slate-800">
+                            class="card relative overflow-hidden border-2 border-transparent group-hover:border-purple-500 transition-all duration-300 group-hover:shadow-2xl bg-white dark:bg-neutral-800">
                             <!-- Verified Badge -->
                             <div
                                 class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
@@ -977,7 +988,7 @@
                 <!-- Trust Indicator -->
                 <div class="text-center mt-12">
                     <div
-                        class="inline-flex items-center gap-3 bg-white dark:bg-slate-800 px-8 py-4 rounded-full shadow-lg">
+                        class="inline-flex items-center gap-3 bg-white dark:bg-neutral-800 px-8 py-4 rounded-full shadow-lg">
                         <i class="fas fa-shield-alt text-green-500 text-2xl"></i>
                         <div class="text-left">
                             <div class="font-bold text-gray-900 dark:text-white">10,000+ Verified Reviews</div>
@@ -1034,7 +1045,7 @@
 
         <!--Flash Sale-->
         <section
-            class="section-padding bg-white dark:bg-slate-900 border-y border-gray-200 dark:border-gray-700 relative overflow-hidden">
+            class="section-padding bg-white dark:bg-neutral-900 border-y border-gray-200 dark:border-gray-700 relative overflow-hidden">
             <!-- Animated background shapes with subtle colors -->
             <div class="absolute inset-0 opacity-5">
                 <div class="absolute top-0 left-0 w-96 h-96 bg-red-500 rounded-full blur-3xl animate-pulse"></div>
@@ -1115,7 +1126,7 @@
                     <!-- Right: Featured Deal Product -->
                     <div class="relative">
                         <div
-                            class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-slate-800 dark:to-slate-700 border-2 border-gray-200 dark:border-gray-700 rounded-2xl p-8 hover:shadow-2xl transition">
+                            class="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-neutral-800 dark:to-neutral-700 border-2 border-gray-200 dark:border-gray-700 rounded-2xl p-8 hover:shadow-2xl transition">
                             <div class="aspect-square rounded-xl overflow-hidden bg-white mb-4">
                                 <img src="assets/images/products/dumbbells.png" alt="Deal Product"
                                     class="w-full h-full object-cover">
@@ -1138,7 +1149,7 @@
         </section>
 
         <!-- Brand Partners Section -->
-        <section class="py-16 bg-gray-100 dark:bg-slate-800 border-y border-gray-200 dark:border-gray-700">
+        <section class="py-16 bg-gray-100 dark:bg-neutral-800 border-y border-gray-200 dark:border-gray-700">
             <div class="container mx-auto px-4">
                 <div class="text-center mb-12">
                     <h2 class="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Trusted by Leading Brands</h2>
@@ -1201,7 +1212,7 @@
         </section>
 
         <!-- Newsletter -->
-        <section class="section-padding bg-white dark:bg-slate-800 transition-colors duration-300">
+        <section class="section-padding bg-white dark:bg-neutral-800 transition-colors duration-300">
             <div class="container mx-auto px-4">
                 <!-- ==============================================
                      Newsletter Section
@@ -1220,7 +1231,7 @@
                         action="https://your-mailchimp-url.com/subscribe" method="POST" target="_blank">
                         <!-- Customizable Input: Check your Mailchimp audience settings for the correct 'name' attribute -->
                         <input type="email" required placeholder="Enter your email" name="EMAIL"
-                            class="form-input flex-1 text-gray-900 bg-gray-50 dark:bg-slate-700 border-gray-200 dark:border-gray-600 focus:border-primary-500">
+                            class="form-input flex-1 text-gray-900 bg-gray-50 dark:bg-neutral-700 border-gray-200 dark:border-gray-600 focus:border-primary-500">
                         <button type="submit" class="btn btn-primary font-bold px-8">
                             Subscribe
                         </button>
@@ -1247,20 +1258,16 @@
                         equipment. Transform
                         your fitness journey today.</p>
                     <div class="flex gap-3">
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="#"
-                            class="w-10 h-10 bg-white dark:bg-gray-800 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition shadow-sm">
+                        <a href="#" class="btn-social">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
